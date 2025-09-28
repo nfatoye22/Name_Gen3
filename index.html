@@ -1,0 +1,3397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NameForge - Advanced Name Generator</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+--primary: #6366f1;
+--secondary: #8b5cf6;
+--accent: #ec4899;
+--dark: #1e293b;
+--light: #f8fafc;
+--text: #0f172a;
+--text-light: #64748b;
+--gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+--card-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+--glass-bg: rgba(255, 255, 255, 0.85);
+--glass-border: rgba(255, 255, 255, 0.18);
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+color: var(--text);
+line-height: 1.6;
+overflow-x: hidden;
+min-height: 100vh;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-bottom: 1px solid var(--glass-border);
+position: sticky;
+top: 0;
+z-index: 100;
+transition: all 0.3s ease;
+box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1.2rem 0;
+}
+
+.logo {
+font-size: 1.8rem;
+font-weight: 800;
+background: linear-gradient(135deg, var(--primary), var(--accent));
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.logo i {
+-webkit-text-fill-color: var(--primary);
+}
+
+.nav-links {
+display: flex;
+list-style: none;
+gap: 2rem;
+}
+
+.nav-links a {
+text-decoration: none;
+color: var(--text);
+font-weight: 500;
+transition: all 0.3s ease;
+position: relative;
+padding: 0.5rem 0;
+}
+
+.nav-links a:hover {
+color: var(--primary);
+}
+
+.nav-links a::after {
+content: '';
+position: absolute;
+width: 0;
+height: 2px;
+bottom: 0;
+left: 0;
+background: linear-gradient(90deg, var(--primary), var(--accent));
+transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+width: 100%;
+}
+
+/* Dark Mode Toggle */
+.dark-mode-toggle {
+background: none;
+border: none;
+font-size: 1.2rem;
+color: var(--text);
+cursor: pointer;
+transition: all 0.3s ease;
+padding: 0.5rem;
+border-radius: 50%;
+}
+
+.dark-mode-toggle:hover {
+background: rgba(99, 102, 241, 0.1);
+color: var(--primary);
+}
+
+/* Mobile menu button */
+.mobile-menu-btn {
+display: none;
+background: none;
+border: none;
+font-size: 1.5rem;
+color: var(--primary);
+cursor: pointer;
+padding: 0.5rem;
+border-radius: 0.5rem;
+transition: all 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+background: rgba(99, 102, 241, 0.1);
+}
+
+/* Hero Section */
+.hero {
+padding: 6rem 0;
+text-align: center;
+color: white;
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.3) 0%, transparent 50%);
+z-index: -1;
+}
+
+.hero h1 {
+font-size: 4rem;
+margin-bottom: 1.5rem;
+font-weight: 900;
+background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: fadeInUp 0.8s ease;
+text-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hero p {
+font-size: 1.4rem;
+max-width: 700px;
+margin: 0 auto 2.5rem;
+color: rgba(255, 255, 255, 0.9);
+animation: fadeInUp 0.8s ease 0.2s both;
+font-weight: 300;
+}
+
+.cta-button {
+display: inline-block;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+padding: 1rem 2.5rem;
+border-radius: 50px;
+text-decoration: none;
+font-weight: 600;
+transition: all 0.3s ease;
+box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+animation: fadeInUp 0.8s ease 0.4s both;
+position: relative;
+overflow: hidden;
+z-index: 1;
+}
+
+.cta-button::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(255, 255, 255, 0.2);
+transform: translateX(-100%);
+transition: transform 0.6s ease;
+z-index: -1;
+}
+
+.cta-button:hover {
+transform: translateY(-3px);
+box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+}
+
+.cta-button:hover::before {
+transform: translateX(0);
+}
+
+/* Section Styles */
+section {
+padding: 5rem 0;
+margin-bottom: 3rem;
+animation: fadeIn 0.8s ease;
+}
+
+.section-header {
+text-align: center;
+margin-bottom: 4rem;
+}
+
+.section-header h2 {
+font-size: 2.8rem;
+color: white;
+margin-bottom: 1rem;
+position: relative;
+display: inline-block;
+font-weight: 800;
+}
+
+.section-header h2::after {
+content: '';
+position: absolute;
+width: 80px;
+height: 4px;
+background: linear-gradient(90deg, var(--primary), var(--accent));
+bottom: -15px;
+left: 50%;
+transform: translateX(-50%);
+border-radius: 2px;
+}
+
+.section-header p {
+color: rgba(255, 255, 255, 0.8);
+max-width: 700px;
+margin: 1.5rem auto 0;
+font-size: 1.1rem;
+}
+
+/* Generator Card Styles */
+.generator-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 2rem;
+}
+
+.generator-card {
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-radius: 20px;
+padding: 2rem;
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+border: 1px solid var(--glass-border);
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+.generator-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, var(--primary), var(--accent));
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.3s ease;
+}
+
+.generator-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.generator-card:hover::before {
+transform: scaleX(1);
+}
+
+.card-header {
+display: flex;
+align-items: center;
+margin-bottom: 1.5rem;
+}
+
+.card-icon {
+width: 60px;
+height: 60px;
+border-radius: 16px;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+display: flex;
+align-items: center;
+justify-content: center;
+margin-right: 1.2rem;
+color: white;
+font-size: 1.4rem;
+box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.card-title {
+font-size: 1.5rem;
+color: var(--text);
+font-weight: 700;
+}
+
+.card-description {
+color: var(--text-light);
+margin-bottom: 1.8rem;
+line-height: 1.6;
+}
+
+.form-group {
+margin-bottom: 1.2rem;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 0.6rem;
+font-weight: 600;
+color: var(--text);
+font-size: 0.95rem;
+}
+
+.form-control {
+width: 100%;
+padding: 0.85rem 1rem;
+border: 2px solid rgba(99, 102, 241, 0.2);
+border-radius: 12px;
+font-size: 1rem;
+transition: all 0.3s ease;
+background: rgba(255, 255, 255, 0.8);
+color: var(--text);
+}
+
+.form-control:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+background: white;
+}
+
+.btn {
+display: inline-block;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+padding: 0.9rem 1.8rem;
+border-radius: 12px;
+border: none;
+cursor: pointer;
+font-weight: 600;
+transition: all 0.3s ease;
+text-align: center;
+width: 100%;
+font-size: 1rem;
+position: relative;
+overflow: hidden;
+}
+
+.btn::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 0;
+height: 0;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.3);
+transform: translate(-50%, -50%);
+transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+}
+
+.btn:active {
+transform: translateY(-1px);
+}
+
+.btn:active::before {
+width: 300px;
+height: 300px;
+}
+
+/* Results Area */
+.results-area {
+margin-top: 1.8rem;
+padding: 1.2rem;
+background: rgba(248, 249, 250, 0.5);
+border-radius: 12px;
+min-height: 100px;
+display: flex;
+flex-wrap: wrap;
+gap: 0.8rem;
+align-items: center;
+border: 1px solid rgba(99, 102, 241, 0.1);
+position: relative;
+overflow: hidden;
+}
+
+.results-area::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(45deg, transparent 30%, rgba(99, 102, 241, 0.05) 50%, transparent 70%);
+transform: translateX(-100%);
+transition: transform 1s ease;
+}
+
+.results-area:hover::before {
+transform: translateX(100%);
+}
+
+.result-tag {
+background: white;
+padding: 0.7rem 1.2rem;
+border-radius: 30px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+font-weight: 500;
+transition: all 0.3s ease;
+cursor: pointer;
+border: 1px solid rgba(99, 102, 241, 0.1);
+position: relative;
+overflow: hidden;
+}
+
+.result-tag::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(135deg, var(--primary), var(--accent));
+opacity: 0;
+transition: opacity 0.3s ease;
+z-index: -1;
+}
+
+.result-tag:hover {
+transform: translateY(-3px) scale(1.05);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+color: white;
+}
+
+.result-tag:hover::before {
+opacity: 1;
+}
+
+/* Specialized Section */
+.specialized-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 1.8rem;
+}
+
+.specialized-card {
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-radius: 20px;
+overflow: hidden;
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+border: 1px solid var(--glass-border);
+transition: all 0.3s ease;
+cursor: pointer;
+position: relative;
+}
+
+.specialized-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: linear-gradient(135deg, var(--primary), var(--accent));
+opacity: 0;
+transition: opacity 0.3s ease;
+z-index: 0;
+}
+
+.specialized-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.specialized-card:hover::before {
+opacity: 0.1;
+}
+
+.specialized-card-header {
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+padding: 1.5rem;
+text-align: center;
+position: relative;
+z-index: 1;
+}
+
+.specialized-card-header h3 {
+font-size: 1.4rem;
+font-weight: 700;
+margin-bottom: 0.5rem;
+}
+
+.specialized-card-body {
+padding: 1.8rem;
+position: relative;
+z-index: 1;
+}
+
+.specialized-card-body p {
+color: var(--text-light);
+margin-bottom: 1.5rem;
+line-height: 1.6;
+}
+
+/* Use Cases Section */
+.use-cases {
+background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+border-radius: 30px;
+padding: 5rem 0;
+}
+
+.use-cases-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2.5rem;
+}
+
+.use-case-card {
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-radius: 20px;
+padding: 2rem;
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+border: 1px solid var(--glass-border);
+transition: all 0.3s ease;
+height: 100%;
+position: relative;
+overflow: hidden;
+}
+
+.use-case-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+opacity: 0;
+transition: opacity 0.3s ease;
+}
+
+.use-case-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.use-case-card:hover::before {
+opacity: 1;
+}
+
+.use-case-icon {
+width: 70px;
+height: 70px;
+border-radius: 20px;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 1.5rem;
+color: white;
+font-size: 1.8rem;
+box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.use-case-title {
+font-size: 1.4rem;
+color: var(--text);
+margin-bottom: 0.8rem;
+font-weight: 700;
+}
+
+.use-case-description {
+color: var(--text-light);
+line-height: 1.6;
+}
+
+/* Ad Styles */
+.ad-container {
+width: 100%;
+max-width: 728px;
+margin: 3rem auto;
+text-align: center;
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+padding: 1.5rem;
+border-radius: 16px;
+border: 1px solid var(--glass-border);
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.ad-label {
+font-size: 0.85rem;
+color: var(--text-light);
+margin-bottom: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+}
+
+/* Footer */
+footer {
+background: rgba(30, 41, 59, 0.8);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+color: white;
+padding: 4rem 0 1.5rem;
+text-align: center;
+border-top: 1px solid var(--glass-border);
+}
+
+.footer-content {
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+margin-bottom: 2.5rem;
+align-items: center;
+}
+
+.footer-logo {
+font-size: 1.8rem;
+font-weight: 800;
+margin-bottom: 1rem;
+background: linear-gradient(135deg, var(--primary), var(--accent));
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.footer-links {
+display: flex;
+list-style: none;
+gap: 2rem;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.footer-links a {
+color: rgba(255, 255, 255, 0.7);
+text-decoration: none;
+transition: all 0.3s ease;
+padding: 0.5rem 0;
+position: relative;
+}
+
+.footer-links a:hover {
+color: white;
+}
+
+.footer-links a::after {
+content: '';
+position: absolute;
+width: 0;
+height: 2px;
+bottom: 0;
+left: 0;
+background: linear-gradient(90deg, var(--primary), var(--accent));
+transition: width 0.3s ease;
+}
+
+.footer-links a:hover::after {
+width: 100%;
+}
+
+.copyright {
+color: rgba(255, 255, 255, 0.5);
+font-size: 0.9rem;
+padding-top: 1.5rem;
+border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+from {
+opacity: 0;
+}
+to {
+opacity: 1;
+}
+}
+
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes pulse {
+0% {
+transform: scale(1);
+}
+50% {
+transform: scale(1.05);
+}
+100% {
+transform: scale(1);
+}
+}
+
+@keyframes shimmer {
+0% {
+background-position: -1000px 0;
+}
+100% {
+background-position: 1000px 0;
+}
+}
+
+/* Loading Animation */
+.loading {
+display: inline-block;
+width: 20px;
+height: 20px;
+border: 3px solid rgba(255, 255, 255, 0.3);
+border-radius: 50%;
+border-top-color: white;
+animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+to {
+transform: rotate(360deg);
+}
+}
+
+/* Toast Notification */
+.toast {
+position: fixed;
+bottom: 30px;
+left: 50%;
+transform: translateX(-50%) translateY(100px);
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+padding: 1rem 2rem;
+border-radius: 50px;
+box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+z-index: 1000;
+opacity: 0;
+transition: all 0.3s ease;
+font-weight: 500;
+}
+
+.toast.show {
+transform: translateX(-50%) translateY(0);
+opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+.generator-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+
+.specialized-grid {
+grid-template-columns: repeat(3, 1fr);
+}
+}
+
+@media (max-width: 768px) {
+.hero h1 {
+font-size: 3rem;
+}
+
+.hero p {
+font-size: 1.2rem;
+}
+
+.nav-links {
+display: none;
+position: absolute;
+top: 100%;
+left: 0;
+width: 100%;
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+flex-direction: column;
+padding: 1.5rem;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+border-top: 1px solid var(--glass-border);
+gap: 1rem;
+}
+
+.nav-links.active {
+display: flex;
+}
+
+.nav-links li {
+margin: 0;
+width: 100%;
+}
+
+.nav-links a {
+display: block;
+padding: 0.8rem;
+border-radius: 8px;
+transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+background: rgba(99, 102, 241, 0.1);
+}
+
+.mobile-menu-btn {
+display: block;
+}
+
+.generator-grid, .specialized-grid, .use-cases-grid {
+grid-template-columns: 1fr;
+}
+
+.footer-content {
+flex-direction: column;
+text-align: center;
+gap: 2rem;
+}
+
+.footer-links {
+justify-content: center;
+}
+}
+
+@media (max-width: 576px) {
+.section-header h2 {
+font-size: 2.2rem;
+}
+
+.card-title {
+font-size: 1.2rem;
+}
+
+.specialized-grid {
+grid-template-columns: 1fr;
+}
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+}
+
+body.dark-mode .generator-card,
+body.dark-mode .specialized-card,
+body.dark-mode .use-case-card,
+body.dark-mode .ad-container {
+background: rgba(15, 23, 42, 0.8);
+border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .form-control {
+background: rgba(30, 41, 59, 0.8);
+border-color: rgba(99, 102, 241, 0.3);
+color: white;
+}
+
+body.dark-mode .form-control:focus {
+background: rgba(30, 41, 59, 0.9);
+}
+
+body.dark-mode .results-area {
+background: rgba(30, 41, 59, 0.5);
+border-color: rgba(99, 102, 241, 0.2);
+}
+
+body.dark-mode .result-tag {
+background: rgba(30, 41, 59, 0.8);
+border-color: rgba(99, 102, 241, 0.2);
+color: white;
+}
+
+body.dark-mode .card-title,
+body.dark-mode .use-case-title {
+color: white;
+}
+
+body.dark-mode .card-description,
+body.dark-mode .use-case-description {
+color: rgba(255, 255, 255, 0.7);
+}
+
+body.dark-mode .nav-links a {
+color: rgba(255, 255, 255, 0.8);
+}
+
+body.dark-mode .nav-links a:hover {
+color: white;
+}
+
+/* Ad-specific styles */
+.sticky-ad {
+position: fixed;
+bottom: 0;
+left: 0;
+width: 100%;
+text-align: center;
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+z-index: 100;
+padding: 15px 0;
+border-top: 1px solid var(--glass-border);
+}
+
+.sticky-ad-close {
+position: absolute;
+top: 10px;
+right: 15px;
+font-size: 20px;
+cursor: pointer;
+color: var(--text-light);
+transition: color 0.3s ease;
+}
+
+.sticky-ad-close:hover {
+color: var(--primary);
+}
+
+.in-content-ad {
+margin: 30px auto;
+text-align: center;
+max-width: 336px;
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+padding: 1.5rem;
+border-radius: 16px;
+border: 1px solid var(--glass-border);
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+</style>
+</head>
+<body>
+<!-- Header -->
+<header>
+<div class="container">
+<nav>
+<div class="logo">
+<i class="fas fa-signature"></i>
+NameForge
+</div>
+<ul class="nav-links" id="nav-links">
+<li><a href="#basic">Basic Generators</a></li>
+<li><a href="#specialized">Specialized Names</a></li>
+<li><a href="#use-cases">Use Cases</a></li>
+<li><a href="#about">About</a></li>
+</ul>
+<div style="display: flex; align-items: center; gap: 1rem;">
+<button class="dark-mode-toggle" id="dark-mode-toggle" title="Toggle Dark Mode">
+<i class="fas fa-moon"></i>
+</button>
+<button class="mobile-menu-btn" id="mobile-menu-btn">
+<i class="fas fa-bars"></i>
+</button>
+</div>
+</nav>
+</div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+<div class="container">
+<h1>Advanced Name Generator</h1>
+<p>Create unique, authentic names for any purpose with our powerful name generation tools</p>
+<a href="#basic" class="cta-button">Get Started</a>
+</div>
+</section>
+
+<!-- Ad Placement - Top Leaderboard -->
+<div class="ad-container">
+<div class="ad-label">Advertisement</div>
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="4330270745"
+data-ad-format="auto"
+data-full-width-responsive="true"></ins>
+</div>
+
+<!-- Basic Generators Section -->
+<section id="basic" class="container">
+<div class="section-header">
+<h2>Basic Name Generators</h2>
+<p>Generate names with our basic tools that allow you to filter by various criteria</p>
+</div>
+
+<div class="generator-grid">
+<!-- Surname Generator -->
+<div class="generator-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-users"></i>
+</div>
+<h3 class="card-title">Surname Generator</h3>
+</div>
+<p class="card-description">Generate authentic surnames from different cultures and regions</p>
+
+<div class="form-group">
+<label for="surname-origin">Origin</label>
+<select id="surname-origin" class="form-control">
+<option value="any">Any Origin</option>
+<option value="english">English</option>
+<option value="irish">Irish</option>
+<option value="scottish">Scottish</option>
+<option value="welsh">Welsh</option>
+<option value="french">French</option>
+<option value="german">German</option>
+<option value="italian">Italian</option>
+<option value="spanish">Spanish</option>
+<option value="portuguese">Portuguese</option>
+<option value="dutch">Dutch</option>
+<option value="scandinavian">Scandinavian</option>
+<option value="polish">Polish</option>
+<option value="russian">Russian</option>
+<option value="chinese">Chinese</option>
+<option value="japanese">Japanese</option>
+<option value="korean">Korean</option>
+<option value="arabic">Arabic</option>
+<option value="african">African</option>
+<option value="indian">Indian</option>
+<option value="native-american">Native American</option>
+<option value="jewish">Jewish</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="surname-popularity">Popularity</label>
+<select id="surname-popularity" class="form-control">
+<option value="any">Any Popularity</option>
+<option value="common">Common</option>
+<option value="uncommon">Uncommon</option>
+<option value="rare">Rare</option>
+</select>
+</div>
+
+<button class="btn" onclick="generateSurnames()">Generate Surnames</button>
+
+<div id="surname-results" class="results-area"></div>
+</div>
+
+<!-- Gender-Based Name Generator -->
+<div class="generator-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-venus-mars"></i>
+</div>
+<h3 class="card-title">Gender-Based Names</h3>
+</div>
+<p class="card-description">Generate names based on gender preferences</p>
+
+<div class="form-group">
+<label for="name-gender">Gender</label>
+<select id="name-gender" class="form-control">
+<option value="any">Any Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="unisex">Unisex</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="name-origin">Origin</label>
+<select id="name-origin" class="form-control">
+<option value="any">Any Origin</option>
+<option value="english">English</option>
+<option value="irish">Irish</option>
+<option value="scottish">Scottish</option>
+<option value="welsh">Welsh</option>
+<option value="french">French</option>
+<option value="german">German</option>
+<option value="italian">Italian</option>
+<option value="spanish">Spanish</option>
+<option value="portuguese">Portuguese</option>
+<option value="dutch">Dutch</option>
+<option value="scandinavian">Scandinavian</option>
+<option value="polish">Polish</option>
+<option value="russian">Russian</option>
+<option value="chinese">Chinese</option>
+<option value="japanese">Japanese</option>
+<option value="korean">Korean</option>
+<option value="arabic">Arabic</option>
+<option value="african">African</option>
+<option value="indian">Indian</option>
+<option value="native-american">Native American</option>
+<option value="jewish">Jewish</option>
+</select>
+</div>
+
+<button class="btn" onclick="generateGenderNames()">Generate Names</button>
+
+<div id="gender-results" class="results-area"></div>
+</div>
+
+<!-- Birth Year Name Generator -->
+<div class="generator-card">
+<div class="card-header">
+<div class="card-icon">
+<i class="fas fa-calendar-alt"></i>
+</div>
+<h3 class="card-title">Birth Year Names</h3>
+</div>
+<p class="card-description">Generate names popular in specific birth years</p>
+
+<div class="form-group">
+<label for="birth-year">Birth Year</label>
+<input type="number" id="birth-year" class="form-control" min="1900" max="2023" value="1990">
+</div>
+
+<div class="form-group">
+<label for="year-gender">Gender</label>
+<select id="year-gender" class="form-control">
+<option value="any">Any Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="year-origin">Origin</label>
+<select id="year-origin" class="form-control">
+<option value="any">Any Origin</option>
+<option value="english">English</option>
+<option value="irish">Irish</option>
+<option value="scottish">Scottish</option>
+<option value="welsh">Welsh</option>
+<option value="french">French</option>
+<option value="german">German</option>
+<option value="italian">Italian</option>
+<option value="spanish">Spanish</option>
+<option value="portuguese">Portuguese</option>
+<option value="dutch">Dutch</option>
+<option value="scandinavian">Scandinavian</option>
+<option value="polish">Polish</option>
+<option value="russian">Russian</option>
+<option value="chinese">Chinese</option>
+<option value="japanese">Japanese</option>
+<option value="korean">Korean</option>
+<option value="arabic">Arabic</option>
+<option value="african">African</option>
+<option value="indian">Indian</option>
+<option value="native-american">Native American</option>
+<option value="jewish">Jewish</option>
+</select>
+</div>
+
+<button class="btn" onclick="generateBirthYearNames()">Generate Names</button>
+
+<div id="year-results" class="results-area"></div>
+</div>
+</div>
+
+<!-- In-content Ad -->
+<div class="in-content-ad">
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="6603449987"
+data-ad-format="rectangle"></ins>
+</div>
+</section>
+
+<!-- Ad Placement - Middle -->
+<div class="ad-container">
+<div class="ad-label">Advertisement</div>
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="6603449987"
+data-ad-format="auto"
+data-full-width-responsive="true"></ins>
+</div>
+
+<!-- Specialized Names Section -->
+<section id="specialized" class="container">
+<div class="section-header">
+<h2>Specialized Name Generators</h2>
+<p>Generate names for specific purposes with our specialized tools</p>
+</div>
+
+<div class="specialized-grid">
+<!-- Character Names -->
+<div class="specialized-card" onclick="openGenerator('character')">
+<div class="specialized-card-header">
+<h3>Character Names</h3>
+</div>
+<div class="specialized-card-body">
+<p>Create authentic character names for stories, novels, and role-playing games</p>
+<button class="btn">Generate Character Names</button>
+</div>
+</div>
+
+<!-- Baby Names -->
+<div class="specialized-card" onclick="openGenerator('baby')">
+<div class="specialized-card-header">
+<h3>Baby Names</h3>
+</div>
+<div class="specialized-card-body">
+<p>Find the perfect name for your newborn with meanings and origins</p>
+<button class="btn">Generate Baby Names</button>
+</div>
+</div>
+
+<!-- Pet Names -->
+<div class="specialized-card" onclick="openGenerator('pet')">
+<div class="specialized-card-header">
+<h3>Pet Names</h3>
+</div>
+<div class="specialized-card-body">
+<p>Discover unique and fitting names for your beloved pets</p>
+<button class="btn">Generate Pet Names</button>
+</div>
+</div>
+
+<!-- Business Names -->
+<div class="specialized-card" onclick="openGenerator('business')">
+<div class="specialized-card-header">
+<h3>Business Names</h3>
+</div>
+<div class="specialized-card-body">
+<p>Create professional and memorable names for your business or startup</p>
+<button class="btn">Generate Business Names</button>
+</div>
+</div>
+
+<!-- Band Names -->
+<div class="specialized-card" onclick="openGenerator('band')">
+<div class="specialized-card-header">
+<h3>Band Names</h3>
+</div>
+<div class="specialized-card-body">
+<p>Generate catchy and unique names for your musical group</p>
+<button class="btn">Generate Band Names</button>
+</div>
+</div>
+
+<!-- Rap Names -->
+<div class="specialized-card" onclick="openGenerator('rap')">
+<div class="specialized-card-header">
+<h3>Rap Names</h3>
+</div>
+<div class="specialized-card-body">
+<p>Create authentic and impactful rap stage names</p>
+<button class="btn">Generate Rap Names</button>
+</div>
+</div>
+
+<!-- Nicknames -->
+<div class="specialized-card" onclick="openGenerator('nickname')">
+<div class="specialized-card-header">
+<h3>Nicknames</h3>
+</div>
+<div class="specialized-card-body">
+<p>Generate fun and affectionate nicknames for friends and family</p>
+<button class="btn">Generate Nicknames</button>
+</div>
+</div>
+
+<!-- Pen Names -->
+<div class="specialized-card" onclick="openGenerator('pen')">
+<div class="specialized-card-header">
+<h3>Pen Names</h3>
+</div>
+<div class="specialized-card-body">
+<p>Create professional pseudonyms for authors and writers</p>
+<button class="btn">Generate Pen Names</button>
+</div>
+</div>
+
+<!-- Privacy Names -->
+<div class="specialized-card" onclick="openGenerator('privacy')">
+<div class="specialized-card-header">
+<h3>Privacy Names</h3>
+</div>
+<div class="specialized-card-body">
+<p>Generate realistic fake names for privacy protection</p>
+<button class="btn">Generate Privacy Names</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Ad Placement - Bottom -->
+<div class="ad-container">
+<div class="ad-label">Advertisement</div>
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="8902310269"
+data-ad-format="auto"
+data-full-width-responsive="true"></ins>
+</div>
+
+<!-- Use Cases Section -->
+<section id="use-cases" class="container use-cases">
+<div class="section-header">
+<h2>Who Can Use Our Name Generators?</h2>
+<p>Our tools are designed for a wide range of users and purposes</p>
+</div>
+
+<div class="use-cases-grid">
+<!-- Creative Writers -->
+<div class="use-case-card">
+<div class="use-case-icon">
+<i class="fas fa-feather-alt"></i>
+</div>
+<h3 class="use-case-title">Creative Writers & Storytellers</h3>
+<p class="use-case-description">Develop authentic character names that fit your story's setting, time period, and cultural context.</p>
+</div>
+
+<!-- New Parents -->
+<div class="use-case-card">
+<div class="use-case-icon">
+<i class="fas fa-baby"></i>
+</div>
+<h3 class="use-case-title">New Parents</h3>
+<p class="use-case-description">Discover meaningful baby names with origins, popularity trends, and cultural significance.</p>
+</div>
+
+<!-- Privacy-Conscious Users -->
+<div class="use-case-card">
+<div class="use-case-icon">
+<i class="fas fa-user-shield"></i>
+</div>
+<h3 class="use-case-title">Privacy-Conscious Users</h3>
+<p class="use-case-description">Generate realistic fake identities for online accounts, testing, and privacy protection.</p>
+</div>
+
+<!-- Developers & Designers -->
+<div class="use-case-card">
+<div class="use-case-icon">
+<i class="fas fa-code"></i>
+</div>
+<h3 class="use-case-title">Developers & Designers</h3>
+<p class="use-case-description">Create realistic placeholder content for websites, apps, and prototypes instead of lorem ipsum.</p>
+</div>
+
+<!-- Entrepreneurs -->
+<div class="use-case-card">
+<div class="use-case-icon">
+<i class="fas fa-lightbulb"></i>
+</div>
+<h3 class="use-case-title">Entrepreneurs</h3>
+<p class="use-case-description">Brainstorm unique and memorable business names, brand names, and domain names.</p>
+</div>
+
+<!-- Entertainment Seekers -->
+<div class="use-case-card">
+<div class="use-case-icon">
+<i class="fas fa-gamepad"></i>
+</div>
+<h3 class="use-case-title">Entertainment & Inspiration</h3>
+<p class="use-case-description">Find fun names for gaming characters, social media profiles, role-playing, and creative projects.</p>
+</div>
+</div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="container">
+<div class="section-header">
+<h2>About NameForge</h2>
+<p>Our advanced name generation technology creates authentic, meaningful names for any purpose</p>
+</div>
+
+<div style="max-width: 800px; margin: 0 auto;">
+<p style="margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.8);">
+NameForge uses sophisticated algorithms combining linguistic patterns, cultural databases,
+and thesaurus integration to generate names that are both unique and authentic. Our technology
+considers historical context, cultural significance, and phonetic harmony to create names that
+feel genuine and meaningful.
+</p>
+<p style="margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.8);">
+Unlike simple random name generators, our tools analyze naming conventions across cultures
+and time periods to produce results that are contextually appropriate. Whether you need a
+historically accurate medieval name, a modern business name, or a culturally authentic
+character name, NameForge delivers results that feel real and intentional.
+</p>
+<p style="color: rgba(255, 255, 255, 0.8);">
+Our specialized generators go beyond simple database lookups by using advanced techniques
+like morphological analysis, semantic relationships, and phonetic matching to create entirely
+new names that follow established patterns while remaining unique.
+</p>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<div class="container">
+<div class="footer-content">
+<div>
+<div class="footer-logo">NameForge</div>
+<p style="color: rgba(255, 255, 255, 0.7); margin-top: 0.5rem;">Advanced Name Generation Technology</p>
+</div>
+<ul class="footer-links">
+<li><a href="#basic">Basic Generators</a></li>
+<li><a href="#specialized">Specialized Names</a></li>
+<li><a href="#use-cases">Use Cases</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#">Privacy Policy</a></li>
+<li><a href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="copyright">
+&copy; 2023 NameForge. All rights reserved.
+</div>
+</div>
+</footer>
+
+<!-- Specialized Generator Modal -->
+<div id="generator-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 1000; align-items: center; justify-content: center;">
+<div style="background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); width: 90%; max-width: 600px; border-radius: 20px; padding: 2.5rem; position: relative; max-height: 90vh; overflow-y: auto; border: 1px solid var(--glass-border); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);">
+<span onclick="closeModal()" style="position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.8rem; cursor: pointer; color: var(--text-light); transition: color 0.3s ease; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">&times;</span>
+<h2 id="modal-title" style="margin-bottom: 1rem; color: var(--text); font-size: 2rem; font-weight: 800;"></h2>
+<p id="modal-description" style="color: var(--text-light); margin-bottom: 1.8rem; font-size: 1.1rem;"></p>
+
+<div id="modal-form"></div>
+
+<button class="btn" id="modal-generate-btn" style="margin-top: 1.5rem;">Generate Names</button>
+
+<div id="modal-results" class="results-area" style="margin-top: 2rem;"></div>
+</div>
+</div>
+
+<!-- Sticky Ad for Mobile -->
+<div id="sticky-ad" class="sticky-ad" style="display: none;">
+<span class="sticky-ad-close" onclick="document.getElementById('sticky-ad').style.display='none'">&times;</span>
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="6962542631"
+data-ad-format="horizontal"
+data-full-width-responsive="true"></ins>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<script>
+// Initialize all ads
+(window.adsbygoogle = window.adsbygoogle || []).push({});
+
+// Dark mode toggle
+const darkModeToggle = document.getElementById('dark-mode-toggle');
+const body = document.body;
+
+darkModeToggle.addEventListener('click', () => {
+body.classList.toggle('dark-mode');
+
+// Update icon
+const icon = darkModeToggle.querySelector('i');
+if (body.classList.contains('dark-mode')) {
+icon.classList.remove('fa-moon');
+icon.classList.add('fa-sun');
+localStorage.setItem('darkMode', 'enabled');
+} else {
+icon.classList.remove('fa-sun');
+icon.classList.add('fa-moon');
+localStorage.setItem('darkMode', 'disabled');
+}
+});
+
+// Check for saved dark mode preference
+if (localStorage.getItem('darkMode') === 'enabled') {
+body.classList.add('dark-mode');
+darkModeToggle.querySelector('i').classList.remove('fa-moon');
+darkModeToggle.querySelector('i').classList.add('fa-sun');
+}
+
+// Ad slot IDs for rotation
+const topAdSlots = ["4330270745", "6603449987", "6709022070", "6962542631", "6170552754"];
+const middleAdSlots = ["6603449987", "5978981067", "5204368716", "1265123705", "6325878694"];
+const bottomAdSlots = ["8902310269", "5978981067", "5204368716", "1265123705", "6325878694"];
+
+let topAdIndex = 0, middleAdIndex = 0, bottomAdIndex = 0;
+
+// Function to rotate ads
+function rotateAd(adElement, slots, index) {
+index = (index + 1) % slots.length;
+adElement.setAttribute("data-ad-slot", slots[index]);
+(adsbygoogle = window.adsbygoogle || []).push({});
+return index;
+}
+
+// Rotate ads every 30 seconds
+setInterval(() => {
+const topAd = document.querySelector('.ad-container:nth-of-type(1) ins');
+topAdIndex = rotateAd(topAd, topAdSlots, topAdIndex);
+}, 30000);
+
+setInterval(() => {
+const middleAd = document.querySelector('.ad-container:nth-of-type(2) ins');
+middleAdIndex = rotateAd(middleAd, middleAdSlots, middleAdIndex);
+}, 30000);
+
+setInterval(() => {
+const bottomAd = document.querySelector('.ad-container:nth-of-type(3) ins');
+bottomAdIndex = rotateAd(bottomAd, bottomAdSlots, bottomAdIndex);
+}, 30000);
+
+// Show sticky ad on mobile after 10 seconds
+setTimeout(() => {
+if (window.innerWidth <= 768) {
+document.getElementById('sticky-ad').style.display = 'block';
+(adsbygoogle = window.adsbygoogle || []).push({});
+}
+}, 10000);
+
+// Mobile menu toggle
+document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+document.getElementById('nav-links').classList.toggle('active');
+});
+
+// Close mobile menu when clicking on a link
+document.querySelectorAll('.nav-links a').forEach(link => {
+link.addEventListener('click', function() {
+document.getElementById('nav-links').classList.remove('active');
+});
+});
+
+// Name databases
+const surnames = {
+english: ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez'],
+irish: ['Murphy', 'Kelly', 'O\'Sullivan', 'Walsh', 'O\'Brien', 'Byrne', 'Ryan', 'O\'Connor', 'O\'Neill', 'O\'Reilly'],
+scottish: ['Smith', 'Brown', 'Wilson', 'Campbell', 'Stewart', 'Thomson', 'Robertson', 'Anderson', 'MacDonald', 'Scott'],
+welsh: ['Jones', 'Williams', 'Davies', 'Evans', 'Thomas', 'Roberts', 'Lewis', 'Hughes', 'Morgan', 'Griffiths'],
+french: ['Martin', 'Bernard', 'Dubois', 'Thomas', 'Robert', 'Richard', 'Petit', 'Durand', 'Leroy', 'Moreau'],
+german: ['Müller', 'Schmidt', 'Schneider', 'Fischer', 'Weber', 'Meyer', 'Wagner', 'Becker', 'Schulz', 'Hoffmann'],
+italian: ['Rossi', 'Russo', 'Ferrari', 'Esposito', 'Bianchi', 'Romano', 'Colombo', 'Ricci', 'Marino', 'Greco'],
+spanish: ['García', 'Rodríguez', 'Martínez', 'López', 'González', 'Pérez', 'Gómez', 'Sánchez', 'Fernández', 'Ramírez'],
+portuguese: ['Silva', 'Santos', 'Ferreira', 'Pereira', 'Oliveira', 'Costa', 'Rodrigues', 'Martins', 'Jesus', 'Sousa'],
+dutch: ['De Jong', 'Jansen', 'De Vries', 'Van Dijk', 'Van den Berg', 'Bakker', 'Janssen', 'Visser', 'Smit', 'Meijer'],
+scandinavian: ['Hansen', 'Johansen', 'Olsen', 'Larsen', 'Andersen', 'Pedersen', 'Nilsen', 'Kristiansen', 'Jensen', 'Karlsen'],
+polish: ['Nowak', 'Kowalski', 'Wiśniewski', 'Wójcik', 'Kowalczyk', 'Kamiński', 'Lewandowski', 'Zieliński', 'Szymański', 'Woźniak'],
+russian: ['Smirnov', 'Ivanov', 'Kuznetsov', 'Sokolov', 'Popov', 'Lebedev', 'Kozlov', 'Novikov', 'Morozov', 'Petrov'],
+chinese: ['Wang', 'Li', 'Zhang', 'Liu', 'Chen', 'Yang', 'Huang', 'Zhao', 'Wu', 'Zhou'],
+japanese: ['Sato', 'Suzuki', 'Takahashi', 'Tanaka', 'Watanabe', 'Ito', 'Yamamoto', 'Nakamura', 'Kobayashi', 'Kato'],
+korean: ['Kim', 'Lee', 'Park', 'Choi', 'Jung', 'Kang', 'Cho', 'Yoon', 'Jang', 'Lim'],
+arabic: ['Mohammed', 'Ahmed', 'Ali', 'Hassan', 'Ibrahim', 'Mahmoud', 'Omar', 'Abdullah', 'Khalid', 'Saad'],
+african: ['Diop', 'Ndiaye', 'Ba', 'Fall', 'Touré', 'Camara', 'Keita', 'Konaté', 'Diakité', 'Cissé'],
+indian: ['Dev', 'Sharma', 'Verma', 'Singh', 'Kumar', 'Yadav', 'Patel', 'Reddy', 'Gupta', 'Agarwal'],
+'native-american': ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez'],
+jewish: ['Cohen', 'Levy', 'Mizrahi', 'Peretz', 'Biton', 'Dahan', 'Friedman', 'Goldberg', 'Horowitz', 'Klein']
+};
+
+const names = {
+male: {
+english: ['James', 'John', 'Robert', 'Michael', 'William', 'David', 'Richard', 'Joseph', 'Thomas', 'Christopher'],
+irish: ['Sean', 'Patrick', 'Liam', 'Conor', 'Finn', 'Cian', 'Rory', 'Oisin', 'Declan', 'Niall'],
+scottish: ['Ian', 'Angus', 'Callum', 'Fraser', 'Hamish', 'Logan', 'Murray', 'Ross', 'Stuart', 'Alasdair'],
+welsh: ['Dylan', 'Rhys', 'Evan', 'Gareth', 'Ieuan', 'Ioan', 'Morgan', 'Owen', 'Rhodri', 'Trevor'],
+french: ['Louis', 'Gabriel', 'Raphaël', 'Arthur', 'Jules', 'Adam', 'Lucas', 'Hugo', 'Mathis', 'Paul'],
+german: ['Maximilian', 'Alexander', 'Paul', 'Elias', 'Noah', 'Leon', 'Finn', 'Luca', 'Jonas', 'Felix'],
+italian: ['Francesco', 'Alessandro', 'Leonardo', 'Mattia', 'Lorenzo', 'Gabriele', 'Andrea', 'Riccardo', 'Matteo', 'Davide'],
+spanish: ['Daniel', 'Hugo', 'Pablo', 'Álvaro', 'Alejandro', 'Adrián', 'Mario', 'David', 'Diego', 'Carlos'],
+portuguese: ['João', 'Pedro', 'Lucas', 'Matheus', 'Gabriel', 'Guilherme', 'Arthur', 'Gustavo', 'Rafael', 'Thiago'],
+dutch: ['Daan', 'Sem', 'Levi', 'Lucas', 'Milan', 'Finn', 'Noah', 'Liam', 'Luuk', 'Julian'],
+scandinavian: ['William', 'Oliver', 'Noah', 'Lucas', 'Elias', 'Oscar', 'Hugo', 'Liam', 'Alexander', 'Emil'],
+polish: ['Jakub', 'Jan', 'Antoni', 'Filip', 'Szymon', 'Michał', 'Kacper', 'Mateusz', 'Oliwier', 'Franciszek'],
+russian: ['Alexander', 'Mikhail', 'Maxim', 'Artem', 'Daniel', 'Dmitry', 'Ivan', 'Kirill', 'Andrey', 'Nikita'],
+chinese: ['Wei', 'Chen', 'Huang', 'Li', 'Wang', 'Zhang', 'Liu', 'Yang', 'Zhao', 'Wu'],
+japanese: ['Haruto', 'Yuto', 'Sota', 'Yuki', 'Kaito', 'Ren', 'Takumi', 'Hiroto', 'Ryota', 'Kosei'],
+korean: ['Joon', 'Seo-jun', 'Min-jun', 'Hae-jun', 'Do-yun', 'Sung-min', 'Ji-hoon', 'Si-woo', 'Tae-ho', 'Ji-hun'],
+arabic: ['Mohammed', 'Ahmed', 'Ali', 'Hassan', 'Ibrahim', 'Mahmoud', 'Omar', 'Abdullah', 'Khalid', 'Saad'],
+african: ['Kofi', 'Kwame', 'Abiodun', 'Chinedu', 'Kaelo', 'Tendai', 'Amara', 'Chidi', 'Tunde', 'Babatunde'],
+indian: ['Arjun', 'Aryan', 'Vivaan', 'Reyansh', 'Muhammad', 'Advik', 'Ishaan', 'Dhruv', 'Rohan', 'Kabir'],
+'native-american': ['Dakota', 'Kai', 'Takoda', 'Kitchi', 'Maka', 'Nodin', 'Yuma', 'Tala', 'Nita', 'Ahanu'],
+jewish: ['David', 'Daniel', 'Joseph', 'Jacob', 'Moshe', 'Avraham', 'Yitzhak', 'Yaakov', 'Shimon', 'Levi']
+},
+female: {
+english: ['Mary', 'Patricia', 'Jennifer', 'Linda', 'Elizabeth', 'Barbara', 'Susan', 'Jessica', 'Sarah', 'Karen'],
+irish: ['Aoife', 'Saoirse', 'Caoimhe', 'Niamh', 'Roisin', 'Ciara', 'Siobhan', 'Maeve', 'Clodagh', 'Eimear'],
+scottish: ['Isla', 'Ailsa', 'Fiona', 'Morag', 'Iona', 'Elspeth', 'Maisie', 'Catriona', 'Eilidh', 'Rowena'],
+welsh: ['Megan', 'Ffion', 'Lowri', 'Cerys', 'Seren', 'Eira', 'Gwen', 'Anwen', 'Rhiannon', 'Branwen'],
+french: ['Emma', 'Léa', 'Manon', 'Chloé', 'Camille', 'Lina', 'Jade', 'Louise', 'Alice', 'Juliette'],
+german: ['Mia', 'Emma', 'Hannah', 'Sofia', 'Lina', 'Mila', 'Ella', 'Clara', 'Lena', 'Emilia'],
+italian: ['Sofia', 'Giulia', 'Chiara', 'Francesca', 'Aurora', 'Alice', 'Martina', 'Giorgia', 'Greta', 'Emma'],
+spanish: ['Lucía', 'Martina', 'Sofía', 'María', 'Paula', 'Valentina', 'Daniela', 'Alba', 'Laia', 'Emma'],
+portuguese: ['Maria', 'Francisca', 'Matilde', 'Leonor', 'Beatriz', 'Carolina', 'Mariana', 'Ana', 'Inês', 'Camila'],
+dutch: ['Emma', 'Julia', 'Sophie', 'Lotte', 'Fleur', 'Noor', 'Lynn', 'Eva', 'Zara', 'Fenna'],
+scandinavian: ['Olivia', 'Emma', 'Ella', 'Maja', 'Freja', 'Ida', 'Saga', 'Alva', 'Ellinor', 'Astrid'],
+polish: ['Zuzanna', 'Julia', 'Maja', 'Hanna', 'Lena', 'Alicja', 'Maria', 'Oliwia', 'Wiktoria', 'Amelia'],
+russian: ['Anastasia', 'Maria', 'Daria', 'Anna', 'Victoria', 'Ekaterina', 'Polina', 'Elizaveta', 'Valeria', 'Kristina'],
+chinese: ['Mei', 'Lin', 'Xiu', 'Fang', 'Xia', 'Jing', 'Hui', 'Ying', 'Yan', 'Ling'],
+japanese: ['Yui', 'Hana', 'Sakura', 'Rin', 'Aoi', 'Yuna', 'Mei', 'Hina', 'Miku', 'Sora'],
+korean: ['Seo-yeon', 'Ji-won', 'Min-ji', 'Hae-won', 'Na-yeon', 'Ji-a', 'Seo-jin', 'Da-bin', 'Ye-ji', 'Eun-ji'],
+arabic: ['Fatima', 'Aisha', 'Mariam', 'Zainab', 'Khadija', 'Hafsa', 'Safiya', 'Ruqayyah', 'Layla', 'Noor'],
+african: ['Adanna', 'Amara', 'Chiamaka', 'Ifunanya', 'Nneka', 'Tolu', 'Zola', 'Ayana', 'Imani', 'Nala'],
+indian: ['Ananya', 'Aaradhya', 'Diya', 'Pari', 'Anika', 'Sara', 'Myra', 'Fatima', 'Aisha', 'Zara'],
+'native-american': ['Aiyana', 'Kaya', 'Nita', 'Tala', 'Shyanne', 'Kachina', 'Lomasi', 'Makawee', 'Nokomis', 'Tallulah'],
+jewish: ['Sarah', 'Rachel', 'Leah', 'Miriam', 'Esther', 'Hannah', 'Rivka', 'Tova', 'Dina', 'Shoshana']
+},
+unisex: {
+english: ['Alex', 'Blake', 'Casey', 'Dana', 'Ellis', 'Finley', 'Gray', 'Harper', 'Jordan', 'Kelly'],
+irish: ['Dara', 'Finley', 'Kerry', 'Quinn', 'Riley', 'Rowan', 'Shannon', 'Sloane', 'Terry', 'Whelan'],
+scottish: ['Blair', 'Cameron', 'Finley', 'Greer', 'Keith', 'Lennon', 'Logan', 'Murray', 'Ross', 'Sloan'],
+welsh: ['Dylan', 'Evan', 'Gwen', 'Iolo', 'Morgan', 'Rhys', 'Rowan', 'Seren', 'Tegan', 'Wyn'],
+french: ['Camille', 'Dominique', 'François', 'Jacques', 'Maxime', 'Michel', 'Noel', 'René', 'Sacha', 'Yannick'],
+german: ['Alex', 'Andrea', 'Gabi', 'Kim', 'Micha', 'Noel', 'Rene', 'Sascha', 'Toni', 'Ulli'],
+italian: ['Andrea', 'Claudia', 'Daniele', 'Emanuele', 'Eva', 'Gian', 'Luca', 'Mara', 'Max', 'Simone'],
+spanish: ['Alex', 'Angel', 'Carmen', 'Cruz', 'Domingo', 'Guadalupe', 'Jesús', 'José', 'Mar', 'Pilar'],
+portuguese: ['Alex', 'André', 'Carlos', 'Duda', 'Fábio', 'Gabi', 'Igor', 'Joca', 'Lica', 'Mica'],
+dutch: ['Alex', 'Bobby', 'Dylan', 'Joep', 'Joris', 'Kelly', 'Lex', 'Max', 'Robin', 'Sanne'],
+scandinavian: ['Alex', 'Charlie', 'Einar', 'Elin', 'Emil', 'Erik', 'Hedda', 'Ingrid', 'Jaan', 'Linn'],
+polish: ['Alex', 'Dominik', 'Kuba', 'Marek', 'Michal', 'Patryk', 'Radek', 'Sasha', 'Tomek', 'Zuzia'],
+russian: ['Alex', 'Dima', 'Igor', 'Lesha', 'Misha', 'Nikita', 'Sasha', 'Slava', 'Vanya', 'Vitalik'],
+chinese: ['Chao', 'Chen', 'Fei', 'Hao', 'Jia', 'Kai', 'Lei', 'Lin', 'Long', 'Wei'],
+japanese: ['Akira', 'Aki', 'Hikaru', 'Kaede', 'Kai', 'Makoto', 'Nao', 'Ren', 'Rin', 'Yuki'],
+korean: ['Bom', 'Chul', 'Dae', 'Hae', 'Jin', 'Jun', 'Min', 'Soo', 'Suk', 'Young'],
+arabic: ['Adnan', 'Basil', 'Faris', 'Hadi', 'Jamil', 'Kamal', 'Latif', 'Nasir', 'Rashid', 'Samir'],
+african: ['Ade', 'Amari', 'Bello', 'Chidi', 'Dike', 'Emeka', 'Femi', 'Ife', 'Jelani', 'Kofi'],
+indian: ['Amar', 'Anil', 'Deep', 'Kiran', 'Lalit', 'Mohan', 'Naveen', 'Pran', 'Rajan', 'Vivek'],
+'native-american': ['Dakota', 'Kai', 'Makya', 'Nodin', 'Tala', 'Yuma', 'Ahanu', 'Chayton', 'Kitchi', 'Maka'],
+jewish: ['Adi', 'Ariel', 'Dor', 'Eden', 'Erez', 'Gali', 'Lior', 'Neta', 'Ori', 'Shai']
+}
+};
+
+// Generate Surnames Function
+function generateSurnames() {
+const origin = document.getElementById('surname-origin').value;
+const popularity = document.getElementById('surname-popularity').value;
+const resultsContainer = document.getElementById('surname-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Get the appropriate surname list
+let surnameList = [];
+if (origin === 'any') {
+// Get surnames from all origins
+Object.values(surnames).forEach(originList => {
+surnameList = surnameList.concat(originList);
+});
+} else {
+surnameList = surnames[origin] || [];
+}
+
+// Filter by popularity
+let filteredList = surnameList;
+if (popularity !== 'any') {
+const total = surnameList.length;
+let count;
+
+if (popularity === 'common') {
+count = Math.ceil(total * 0.3); // Top 30%
+} else if (popularity === 'uncommon') {
+count = Math.ceil(total * 0.6); // Top 60%
+} else { // rare
+count = Math.ceil(total * 0.9); // Top 90%
+}
+
+filteredList = surnameList.slice(0, count);
+}
+
+// Shuffle the filtered list
+const shuffled = [...filteredList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((surname, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = surname;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(surname);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+// Generate Gender-Based Names Function
+function generateGenderNames() {
+const gender = document.getElementById('name-gender').value;
+const origin = document.getElementById('name-origin').value;
+const resultsContainer = document.getElementById('gender-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Get the appropriate name list
+let nameList = [];
+
+if (gender === 'any') {
+// Get names from all genders
+Object.values(names).forEach(genderList => {
+if (origin === 'any') {
+Object.values(genderList).forEach(originList => {
+nameList = nameList.concat(originList);
+});
+} else {
+nameList = nameList.concat(genderList[origin] || []);
+}
+});
+} else {
+if (origin === 'any') {
+Object.values(names[gender]).forEach(originList => {
+nameList = nameList.concat(originList);
+});
+} else {
+nameList = names[gender][origin] || [];
+}
+}
+
+// Shuffle the list
+const shuffled = [...nameList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((name, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = name;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(name);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+// Generate Birth Year Names Function
+function generateBirthYearNames() {
+const year = document.getElementById('birth-year').value;
+const gender = document.getElementById('year-gender').value;
+const origin = document.getElementById('year-origin').value;
+const resultsContainer = document.getElementById('year-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Get the appropriate name list based on year
+let nameList = [];
+
+// For simplicity, we'll use different name lists based on decade
+const decade = Math.floor(year / 10) * 10;
+
+if (decade < 1930) {
+// Early 1900s names
+nameList = ['John', 'Mary', 'Robert', 'Patricia', 'James', 'Jennifer', 'William', 'Linda', 'David', 'Elizabeth'];
+} else if (decade < 1950) {
+// 1930s-1940s names
+nameList = ['James', 'Mary', 'Robert', 'Barbara', 'John', 'Patricia', 'William', 'Carol', 'Richard', 'Nancy'];
+} else if (decade < 1970) {
+// 1950s-1960s names
+nameList = ['Michael', 'Mary', 'James', 'Susan', 'Robert', 'Linda', 'David', 'Karen', 'William', 'Donna'];
+} else if (decade < 1990) {
+// 1970s-1980s names
+nameList = ['Michael', 'Jennifer', 'Jason', 'Amy', 'Christopher', 'Melissa', 'David', 'Jessica', 'James', 'Amanda'];
+} else if (decade < 2010) {
+// 1990s-2000s names
+nameList = ['Michael', 'Emily', 'Jacob', 'Jessica', 'Matthew', 'Ashley', 'Joshua', 'Sarah', 'Christopher', 'Samantha'];
+} else {
+// 2010s-2020s names
+nameList = ['Liam', 'Emma', 'Noah', 'Olivia', 'William', 'Ava', 'James', 'Sophia', 'Oliver', 'Isabella'];
+}
+
+// Filter by gender
+let filteredList = nameList;
+if (gender !== 'any') {
+// This is a simplified approach - in a real app, you'd have gender-specific data
+if (gender === 'male') {
+filteredList = nameList.filter(name =>
+['John', 'Robert', 'James', 'William', 'David', 'Michael', 'Jason', 'Christopher', 'Joshua', 'Jacob', 'Matthew', 'Liam', 'Noah', 'Oliver'].includes(name)
+);
+} else {
+filteredList = nameList.filter(name =>
+['Mary', 'Patricia', 'Jennifer', 'Linda', 'Elizabeth', 'Barbara', 'Susan', 'Karen', 'Donna', 'Carol', 'Amy', 'Melissa', 'Jessica', 'Amanda', 'Sarah', 'Samantha', 'Emily', 'Olivia', 'Ava', 'Sophia', 'Isabella'].includes(name)
+);
+}
+}
+
+// Shuffle the filtered list
+const shuffled = [...filteredList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((name, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = name;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(name);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+// Copy to clipboard function
+function copyToClipboard(text) {
+navigator.clipboard.writeText(text).then(() => {
+showToast('Copied to clipboard!');
+}).catch(err => {
+console.error('Failed to copy: ', err);
+showToast('Failed to copy');
+});
+}
+
+// Show toast notification
+function showToast(message) {
+const toast = document.getElementById('toast');
+toast.textContent = message;
+toast.classList.add('show');
+
+setTimeout(() => {
+toast.classList.remove('show');
+}, 3000);
+}
+
+// Specialized Generator Modal Functions
+function openGenerator(type) {
+const modal = document.getElementById('generator-modal');
+const modalTitle = document.getElementById('modal-title');
+const modalDescription = document.getElementById('modal-description');
+const modalForm = document.getElementById('modal-form');
+const modalGenerateBtn = document.getElementById('modal-generate-btn');
+
+// Set modal content based on type
+switch(type) {
+case 'character':
+modalTitle.textContent = 'Character Name Generator';
+modalDescription.textContent = 'Create authentic character names for stories, novels, and role-playing games';
+modalForm.innerHTML = `
+<div class="form-group">
+<label for="character-gender">Character Gender</label>
+<select id="character-gender" class="form-control">
+<option value="any">Any Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+<div class="form-group">
+<label for="character-origin">Character Origin</label>
+<select id="character-origin" class="form-control">
+<option value="any">Any Origin</option>
+<option value="english">English</option>
+<option value="irish">Irish</option>
+<option value="scottish">Scottish</option>
+<option value="welsh">Welsh</option>
+<option value="french">French</option>
+<option value="german">German</option>
+<option value="italian">Italian</option>
+<option value="spanish">Spanish</option>
+<option value="scandinavian">Scandinavian</option>
+<option value="russian">Russian</option>
+<option value="chinese">Chinese</option>
+<option value="japanese">Japanese</option>
+<option value="fantasy">Fantasy</option>
+<option value="sci-fi">Sci-Fi</option>
+</select>
+</div>
+<div class="form-group">
+<label for="character-type">Character Type</label>
+<select id="character-type" class="form-control">
+<option value="any">Any Type</option>
+<option value="hero">Hero</option>
+<option value="villain">Villain</option>
+<option value="sidekick">Sidekick</option>
+<option value="mentor">Mentor</option>
+<option value="comic-relief">Comic Relief</option>
+</select>
+</div>
+`;
+modalGenerateBtn.onclick = generateCharacterNames;
+break;
+
+case 'baby':
+modalTitle.textContent = 'Baby Name Generator';
+modalDescription.textContent = 'Find the perfect name for your newborn with meanings and origins';
+modalForm.innerHTML = `
+<div class="form-group">
+<label for="baby-gender">Baby Gender</label>
+<select id="baby-gender" class="form-control">
+<option value="any">Any Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="unisex">Unisex</option>
+</select>
+</div>
+<div class="form-group">
+<label for="baby-origin">Name Origin</label>
+<select id="baby-origin" class="form-control">
+<option value="any">Any Origin</option>
+<option value="english">English</option>
+<option value="irish">Irish</option>
+<option value="scottish">Scottish</option>
+<option value="welsh">Welsh</option>
+<option value="french">French</option>
+<option value="german">German</option>
+<option value="italian">Italian</option>
+<option value="spanish">Spanish</option>
+<option value="portuguese">Portuguese</option>
+<option value="dutch">Dutch</option>
+<option value="scandinavian">Scandinavian</option>
+<option value="polish">Polish</option>
+<option value="russian">Russian</option>
+<option value="chinese">Chinese</option>
+<option value="japanese">Japanese</option>
+<option value="korean">Korean</option>
+<option value="arabic">Arabic</option>
+<option value="african">African</option>
+<option value="indian">Indian</option>
+</select>
+</div>
+<div class="form-group">
+<label for="baby-popularity">Name Popularity</label>
+<select id="baby-popularity" class="form-control">
+<option value="any">Any Popularity</option>
+<option value="trending">Trending</option>
+<option value="classic">Classic</option>
+<option value="unique">Unique</option>
+</select>
+</div>
+`;
+modalGenerateBtn.onclick = generateBabyNames;
+break;
+
+case 'pet':
+modalTitle.textContent = 'Pet Name Generator';
+modalDescription.textContent = 'Discover unique and fitting names for your beloved pets';
+modalForm.innerHTML = `
+<div class="form-group">
+<label for="pet-type">Pet Type</label>
+<select id="pet-type" class="form-control">
+<option value="any">Any Pet</option>
+<option value="dog">Dog</option>
+<option value="cat">Cat</option>
+<option value="bird">Bird</option>
+<option value="fish">Fish</option>
+<option value="reptile">Reptile</option>
+<option value="small-mammal">Small Mammal</option>
+</select>
+</div>
+<div class="form-group">
+<label for="pet-personality">Pet Personality</label>
+<select id="pet-personality" class="form-control">
+<option value="any">Any Personality</option>
+<option value="playful">Playful</option>
+<option value="calm">Calm</option>
+<option value="energetic">Energetic</option>
+<option value="cuddly">Cuddly</option>
+<option value="independent">Independent</option>
+</select>
+</div>
+<div class="form-group">
+<label for="pet-name-style">Name Style</label>
+<select id="pet-name-style" class="form-control">
+<option value="any">Any Style</option>
+<option value="cute">Cute</option>
+<option value="funny">Funny</option>
+<option value="elegant">Elegant</option>
+<option value="tough">Tough</option>
+<option value="human">Human Name</option>
+</select>
+</div>
+`;
+modalGenerateBtn.onclick = generatePetNames;
+break;
+
+case 'business':
+modalTitle.textContent = 'Business Name Generator';
+modalDescription.textContent = 'Create professional and memorable names for your business or startup';
+modalForm.innerHTML = `
+<div class="form-group">
+<label for="business-industry">Industry</label>
+<select id="business-industry" class="form-control">
+<option value="any">Any Industry</option>
+<option value="tech">Technology</option>
+<option value="food">Food & Beverage</option>
+<option value="fashion">Fashion</option>
+<option value="health">Health & Wellness</option>
+<option value="finance">Finance</option>
+<option value="education">Education</option>
+<option value="retail">Retail</option>
+<option value="consulting">Consulting</option>
+<option value="creative">Creative</option>
+</select>
+</div>
+<div class="form-group">
+<label for="business-style">Name Style</label>
+<select id="business-style" class="form-control">
+<option value="any">Any Style</option>
+<option value="modern">Modern</option>
+<option value="classic">Classic</option>
+<option value="creative">Creative</option>
+<option value="professional">Professional</option>
+<option value="catchy">Catchy</option>
+</select>
+</div>
+<div class="form-group">
+<label for="business-keyword">Keyword (Optional)</label>
+<input type="text" id="business-keyword" class="form-control" placeholder="Enter a keyword to include in the name">
+</div>
+`;
+modalGenerateBtn.onclick = generateBusinessNames;
+break;
+
+case 'band':
+modalTitle.textContent = 'Band Name Generator';
+modalDescription.textContent = 'Generate catchy and unique names for your musical group';
+modalForm.innerHTML = `
+<div class="form-group">
+<label for="band-genre">Music Genre</label>
+<select id="band-genre" class="form-control">
+<option value="any">Any Genre</option>
+<option value="rock">Rock</option>
+<option value="pop">Pop</option>
+<option value="metal">Metal</option>
+<option value="indie">Indie</option>
+<option value="electronic">Electronic</option>
+<option value="folk">Folk</option>
+<option value="country">Country</option>
+<option value="jazz">Jazz</option>
+<option value="blues">Blues</option>
+<option value="punk">Punk</option>
+</select>
+</div>
+<div class="form-group">
+<label for="band-style">Name Style</label>
+<select id="band-style" class="form-control">
+<option value="any">Any Style</option>
+<option value="serious">Serious</option>
+<option value="humorous">Humorous</option>
+<option value="mysterious">Mysterious</option>
+<option value="edgy">Edgy</option>
+<option value="poetic">Poetic</option>
+</select>
+</div>
+`;
+modalGenerateBtn.onclick = generateBandNames;
+break;
+
+case 'rap':
+modalTitle.textContent = 'Rap Name Generator';
+modalDescription.textContent = 'Create authentic and impactful rap stage names';
+modalForm.innerHTML = `
+<div class="form-group">
+<label for="rap-style">Rap Style</label>
+<select id="rap-style" class="form-control">
+<option value="any">Any Style</option>
+<option value="gangsta">Gangsta</option>
+<option value="conscious">Conscious</option>
+<option value="trap">Trap</option>
+<option value="old-school">Old School</option>
+<option value="mumble">Mumble</option>
+<option value="lyrical">Lyrical</option>
+</select>
+</div>
+<div class="form-group">
+<label for="rap-prefix">Name Prefix (Optional)</label>
+<select id="rap-prefix" class="form-control">
+<option value="none">None</option>
+<option value="lil">Lil'</option>
+<option value="young">Young</option>
+<option value="big">Big</option>
+<option value="mc">MC</option>
+<option value="dj">DJ</option>
+</select>
+</div>
+<div class="form-group">
+<label for="rap-adjective">Adjective Style</label>
+<select id="rap-adjective" class="form-control">
+<option value="any">Any</option>
+<option value="tough">Tough</option>
+<option value="cool">Cool</option>
+<option value="flashy">Flashy</option>
+<option value="mysterious">Mysterious</option>
+</select>
+</div>
+`;
+modalGenerateBtn.onclick = generateRapNames;
+break;
+
+case 'nickname':
+modalTitle.textContent = 'Nickname Generator';
+modalDescription.textContent = 'Generate fun and affectionate nicknames for friends and family';
+modalForm.innerHTML = `
+<div class="form-group">
+<label for="nickname-name">Original Name</label>
+<input type="text" id="nickname-name" class="form-control" placeholder="Enter the person's name">
+</div>
+<div class="form-group">
+<label for="nickname-type">Nickname Type</label>
+<select id="nickname-type" class="form-control">
+<option value="any">Any Type</option>
+<option value="shortened">Shortened</option>
+<option value="rhyming">Rhyming</option>
+<option value="descriptive">Descriptive</option>
+<option value="affectionate">Affectionate</option>
+<option value="funny">Funny</option>
+</select>
+</div>
+<div class="form-group">
+<label for="nickname-style">Style</label>
+<select id="nickname-style" class="form-control">
+<option value="any">Any Style</option>
+<option value="cute">Cute</option>
+<option value="cool">Cool</option>
+<option value="silly">Silly</option>
+<option value="classic">Classic</option>
+</select>
+</div>
+`;
+modalGenerateBtn.onclick = generateNicknames;
+break;
+
+case 'pen':
+modalTitle.textContent = 'Pen Name Generator';
+modalDescription.textContent = 'Create professional pseudonyms for authors and writers';
+modalForm.innerHTML = `
+<div class="form-group">
+<label for="pen-gender">Gender</label>
+<select id="pen-gender" class="form-control">
+<option value="any">Any Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="gender-neutral">Gender Neutral</option>
+</select>
+</div>
+<div class="form-group">
+<label for="pen-origin">Name Origin</label>
+<select id="pen-origin" class="form-control">
+<option value="any">Any Origin</option>
+<option value="english">English</option>
+<option value="irish">Irish</option>
+<option value="scottish">Scottish</option>
+<option value="french">French</option>
+<option value="german">German</option>
+<option value="italian">Italian</option>
+<option value="spanish">Spanish</option>
+<option value="russian">Russian</option>
+</select>
+</div>
+<div class="form-group">
+<label for="pen-style">Style</label>
+<select id="pen-style" class="form-control">
+<option value="any">Any Style</option>
+<option value="classic">Classic</option>
+<option value="modern">Modern</option>
+<option value="mysterious">Mysterious</option>
+<option value="academic">Academic</option>
+</select>
+</div>
+`;
+modalGenerateBtn.onclick = generatePenNames;
+break;
+
+case 'privacy':
+modalTitle.textContent = 'Privacy Name Generator';
+modalDescription.textContent = 'Generate realistic fake names for privacy protection';
+modalForm.innerHTML = `
+<div class="form-group">
+<label for="privacy-gender">Gender</label>
+<select id="privacy-gender" class="form-control">
+<option value="any">Any Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+<div class="form-group">
+<label for="privacy-origin">Name Origin</label>
+<select id="privacy-origin" class="form-control">
+<option value="any">Any Origin</option>
+<option value="english">English</option>
+<option value="irish">Irish</option>
+<option value="scottish">Scottish</option>
+<option value="french">French</option>
+<option value="german">German</option>
+<option value="italian">Italian</option>
+<option value="spanish">Spanish</option>
+<option value="russian">Russian</option>
+<option value="chinese">Chinese</option>
+<option value="japanese">Japanese</option>
+</select>
+</div>
+<div class="form-group">
+<label for="privacy-age">Age Group</label>
+<select id="privacy-age" class="form-control">
+<option value="any">Any Age</option>
+<option value="young">Young (18-30)</option>
+<option value="middle">Middle (30-50)</option>
+<option value="senior">Senior (50+)</option>
+</select>
+</div>
+`;
+modalGenerateBtn.onclick = generatePrivacyNames;
+break;
+}
+
+// Clear previous results
+document.getElementById('modal-results').innerHTML = '';
+
+// Show modal
+modal.style.display = 'flex';
+}
+
+function closeModal() {
+document.getElementById('generator-modal').style.display = 'none';
+}
+
+// Specialized Generator Functions
+function generateCharacterNames() {
+const gender = document.getElementById('character-gender').value;
+const origin = document.getElementById('character-origin').value;
+const type = document.getElementById('character-type').value;
+const resultsContainer = document.getElementById('modal-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Character name databases
+const characterNames = {
+fantasy: {
+male: ['Aragorn', 'Gandalf', 'Legolas', 'Frodo', 'Gimli', 'Boromir', 'Elrond', 'Thranduil', 'Sauron', 'Saruman'],
+female: ['Arwen', 'Galadriel', 'Eowyn', 'Tauriel', 'Luthien', 'Melian', 'Idril', 'Finduilas', 'Morwen', 'Nienor']
+},
+'sci-fi': {
+male: ['Luke', 'Han', 'Spock', 'Kirk', 'Neo', 'Morpheus', 'Trinity', 'Vader', 'Yoda', 'Obi-Wan'],
+female: ['Leia', 'Padme', 'Uhura', 'Ripley', 'Sarah', 'Princess', 'River', 'Zoe', 'Inara', 'Kaylee']
+}
+};
+
+// Get name list based on criteria
+let nameList = [];
+
+if (origin === 'fantasy' || origin === 'sci-fi') {
+if (gender === 'any') {
+nameList = [...characterNames[origin].male, ...characterNames[origin].female];
+} else {
+nameList = characterNames[origin][gender] || [];
+}
+} else {
+// Use regular names database
+if (gender === 'any') {
+Object.values(names).forEach(genderList => {
+if (origin === 'any') {
+Object.values(genderList).forEach(originList => {
+nameList = nameList.concat(originList);
+});
+} else {
+nameList = nameList.concat(genderList[origin] || []);
+}
+});
+} else {
+if (origin === 'any') {
+Object.values(names[gender]).forEach(originList => {
+nameList = nameList.concat(originList);
+});
+} else {
+nameList = names[gender][origin] || [];
+}
+}
+}
+
+// Shuffle the list
+const shuffled = [...nameList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((name, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = name;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(name);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+function generateBabyNames() {
+const gender = document.getElementById('baby-gender').value;
+const origin = document.getElementById('baby-origin').value;
+const popularity = document.getElementById('baby-popularity').value;
+const resultsContainer = document.getElementById('modal-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Get the appropriate name list
+let nameList = [];
+
+if (gender === 'any') {
+// Get names from all genders
+Object.values(names).forEach(genderList => {
+if (origin === 'any') {
+Object.values(genderList).forEach(originList => {
+nameList = nameList.concat(originList);
+});
+} else {
+nameList = nameList.concat(genderList[origin] || []);
+}
+});
+} else {
+if (origin === 'any') {
+Object.values(names[gender]).forEach(originList => {
+nameList = nameList.concat(originList);
+});
+} else {
+nameList = names[gender][origin] || [];
+}
+}
+
+// Filter by popularity
+let filteredList = nameList;
+if (popularity !== 'any') {
+const total = nameList.length;
+let count;
+
+if (popularity === 'trending') {
+count = Math.ceil(total * 0.3); // Top 30%
+} else if (popularity === 'classic') {
+count = Math.ceil(total * 0.6); // Top 60%
+} else { // unique
+count = Math.ceil(total * 0.9); // Top 90%
+}
+
+filteredList = nameList.slice(0, count);
+}
+
+// Shuffle the filtered list
+const shuffled = [...filteredList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((name, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = name;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(name);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+function generatePetNames() {
+const petType = document.getElementById('pet-type').value;
+const personality = document.getElementById('pet-personality').value;
+const nameStyle = document.getElementById('pet-name-style').value;
+const resultsContainer = document.getElementById('modal-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Pet name databases
+const petNames = {
+dog: {
+cute: ['Buddy', 'Max', 'Bella', 'Charlie', 'Lucy', 'Cooper', 'Luna', 'Daisy', 'Rocky', 'Molly'],
+funny: ['Waffles', 'Sir Barksalot', 'Bark Twain', 'Fido', 'Woofer', 'Doggy McDogFace', 'Barkley', 'Paw McCartney', 'Ruffus', 'Woofgang Puck'],
+elegant: ['Duchess', 'Winston', 'Victoria', 'Reginald', 'Sophia', 'Theodore', 'Eleanor', 'Montgomery', 'Penelope', 'Archibald'],
+tough: ['Tank', 'Brutus', 'Spike', 'Diesel', 'Rex', 'Thor', 'Blaze', 'Rocky', 'Titan', 'Kane'],
+human: ['Charlie', 'Max', 'Bella', 'Lucy', 'Cooper', 'Luna', 'Daisy', 'Molly', 'Buddy', 'Rocky']
+},
+cat: {
+cute: ['Whiskers', 'Mittens', 'Fluffy', 'Snowball', 'Shadow', 'Tiger', 'Smokey', 'Oreo', 'Luna', 'Simba'],
+funny: ['Chairman Meow', 'Sir Reginald Fluffypants', 'Meow Zedong', 'Fuzz Aldrin', 'Cleocatra', 'Purrlock Holmes', 'Fuzz Lightyear', 'Cat Benatar', 'Meowly Cyrus', 'Catrick Swayze'],
+elegant: ['Athena', 'Sebastian', 'Isabella', 'Julian', 'Victoria', 'Alexander', 'Sophia', 'Nathaniel', 'Penelope', 'Theodore'],
+tough: ['Shadow', 'Raven', 'Hunter', 'Spike', 'Blade', 'Viper', 'Storm', 'Fang', 'Jax', 'Rogue'],
+human: ['Charlie', 'Max', 'Lily', 'Lucy', 'Oliver', 'Luna', 'Sophie', 'Milo', 'Chloe', 'Simba']
+},
+bird: {
+cute: ['Tweety', 'Kiwi', 'Polly', 'Sunny', 'Sky', 'Blue', 'Pepper', 'Angel', 'Buddy', 'Rio'],
+funny: ['Sir Pecksalot', 'Toucan Sam', 'Big Bird', 'Woodstock', 'Hedwig', 'Zazu', 'Iago', 'Flit', 'Heihei', 'Kevin'],
+elegant: ['Phoenix', 'Jewel', 'Sapphire', 'Ruby', 'Emerald', 'Diamond', 'Pearl', 'Crystal', 'Sterling', 'Opal'],
+tough: ['Hawk', 'Eagle', 'Falcon', 'Raven', 'Vulture', 'Condor', 'Osprey', 'Harrier', 'Kestrel', 'Merlin'],
+human: ['Charlie', 'Max', 'Bella', 'Lucy', 'Jack', 'Lily', 'Oscar', 'Molly', 'Buddy', 'Daisy']
+},
+fish: {
+cute: ['Bubbles', 'Goldie', 'Finny', 'Splash', 'Nemo', 'Dory', 'Blinky', 'Wanda', 'Flipper', 'Marina'],
+funny: ['Swim Shady', 'Gill Gates', 'Fin Diesel', 'Bait and Switch', 'Tank', 'Reel Big Fish', 'Swimmy', 'Fishtopher Walken', 'Cod', 'Salmon'],
+elegant: ['Neptune', 'Ariel', 'Marina', 'Coral', 'Pearl', 'Jade', 'Azure', 'Cerulean', 'Indigo', 'Sapphire'],
+tough: ['Shark', 'Piranha', 'Barracuda', 'Stingray', 'Moray', 'Viper', 'Cobra', 'Mamba', 'Rattler', 'Adder'],
+human: ['Charlie', 'Max', 'Bella', 'Lucy', 'Jack', 'Lily', 'Oscar', 'Molly', 'Buddy', 'Daisy']
+},
+'small-mammal': {
+cute: ['Nibbles', 'Fuzzy', 'Whiskers', 'Patches', 'Cocoa', 'Peanut', 'Cookie', 'Muffin', 'Honey', 'Snowball'],
+funny: ['Sir Nibbles a Lot', 'Fuzz Lightyear', 'Hammy Sosa', 'Guinea Pig Newton', 'Ratatouille', 'Stuart Little', 'Mickey', 'Minnie', 'Jerry', 'Speedy Gonzales'],
+elegant: ['Duchess', 'Winston', 'Victoria', 'Reginald', 'Sophia', 'Theodore', 'Eleanor', 'Montgomery', 'Penelope', 'Archibald'],
+tough: ['Tank', 'Brutus', 'Spike', 'Diesel', 'Rex', 'Thor', 'Blaze', 'Rocky', 'Titan', 'Kane'],
+human: ['Charlie', 'Max', 'Bella', 'Lucy', 'Jack', 'Lily', 'Oscar', 'Molly', 'Buddy', 'Daisy']
+}
+};
+
+// Get name list based on criteria
+let nameList = [];
+
+if (petType === 'any') {
+// Get names from all pet types
+Object.values(petNames).forEach(typeList => {
+if (nameStyle === 'any') {
+Object.values(typeList).forEach(styleList => {
+nameList = nameList.concat(styleList);
+});
+} else {
+nameList = nameList.concat(typeList[nameStyle] || []);
+}
+});
+} else {
+if (nameStyle === 'any') {
+Object.values(petNames[petType]).forEach(styleList => {
+nameList = nameList.concat(styleList);
+});
+} else {
+nameList = petNames[petType][nameStyle] || [];
+}
+}
+
+// Shuffle the list
+const shuffled = [...nameList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((name, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = name;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(name);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+function generateBusinessNames() {
+const industry = document.getElementById('business-industry').value;
+const style = document.getElementById('business-style').value;
+const keyword = document.getElementById('business-keyword').value.toLowerCase();
+const resultsContainer = document.getElementById('modal-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Business name databases
+const businessNames = {
+tech: {
+modern: ['NexTech', 'DataFlow', 'CloudSync', 'ByteForge', 'TechNova', 'CyberCore', 'InfoPulse', 'NetSphere', 'CodeWave', 'DigitalEdge'],
+classic: ['Innovatech', 'CompuTech', 'DataPro', 'TechSolutions', 'InfoSystems', 'NetWorks', 'SoftTech', 'MicroSystems', 'DataWorks', 'TechCorp'],
+creative: ['PixelPerfect', 'CodeCraft', 'TechTonic', 'ByteBloom', 'DigitalDream', 'CyberCraft', 'InnoVision', 'TechTrove', 'DataDazzle', 'NetNexus'],
+professional: ['Advanced Technologies', 'Digital Solutions', 'Tech Innovations', 'Information Systems', 'Network Solutions', 'Software Systems', 'Data Management', 'Tech Consultants', 'Digital Services', 'IT Solutions'],
+catchy: ['TechTide', 'ByteMe', 'NetNinja', 'CodeCrush', 'DataDash', 'PixelPush', 'TechTrend', 'ByteBurst', 'NetFlow', 'CodeCraft']
+},
+food: {
+modern: ['FreshBite', 'TasteCraft', 'FlavorFusion', 'EcoEats', 'FoodForward', 'TasteTrove', 'CulinaryCraft', 'FoodFlow', 'FlavorForge', 'EpicEats'],
+classic: ['Gourmet Kitchen', 'Culinary Delights', 'Taste of Home', 'Homemade Goodness', 'Family Kitchen', 'Traditional Tastes', 'Culinary Arts', 'Food Classics', 'Homemade Recipes', 'Taste Traditions'],
+creative: ['FlavorFiesta', 'TasteTango', 'CulinaryCanvas', 'FoodFable', 'TasteTrove', 'FlavorFable', 'CulinaryCraze', 'FoodFantasy', 'TasteTale', 'FlavorFrenzy'],
+professional: ['Culinary Solutions', 'Food Services', 'Gourmet Catering', 'Restaurant Management', 'Food Consulting', 'Culinary Excellence', 'Gourmet Services', 'Food Innovation', 'Culinary Management', 'Food Systems'],
+catchy: ['TasteBuds', 'FoodFest', 'FlavorBurst', 'TasteWave', 'FoodFrenzy', 'FlavorFiesta', 'TasteTango', 'FoodFable', 'FlavorFrenzy', 'TasteTrove']
+},
+fashion: {
+modern: ['StyleSync', 'FashionForward', 'TrendTrove', 'StyleSphere', 'FashionFusion', 'TrendTerra', 'StyleCraft', 'FashionFlow', 'TrendTide', 'StyleScape'],
+classic: ['Fashion House', 'Style Studio', 'Design Boutique', 'Fashion Classics', 'Style Solutions', 'Design House', 'Fashion Gallery', 'Style Emporium', 'Design Studio', 'Fashion Atelier'],
+creative: ['StyleSculpt', 'FashionFable', 'TrendTrove', 'StyleSaga', 'FashionFiesta', 'TrendTango', 'StyleSpectrum', 'FashionFable', 'TrendTrove', 'StyleSculpt'],
+professional: ['Fashion Consultants', 'Style Solutions', 'Design Services', 'Fashion Management', 'Style Advisors', 'Design Studio', 'Fashion House', 'Style Consultants', 'Design Solutions', 'Fashion Services'],
+catchy: ['StyleScape', 'FashionFiesta', 'TrendTrove', 'StyleSaga', 'FashionFable', 'TrendTango', 'StyleSpectrum', 'FashionFiesta', 'TrendTrove', 'StyleScape']
+},
+health: {
+modern: ['WellnessWave', 'HealthHub', 'VitalityVibe', 'WellnessWorks', 'HealthHaven', 'VitalityVault', 'WellnessWay', 'HealthHive', 'VitalityVortex', 'WellnessWorld'],
+classic: ['Health Center', 'Wellness Clinic', 'Vitality Spa', 'Health Solutions', 'Wellness Services', 'Vitality Center', 'Health Care', 'Wellness Institute', 'Vitality Clinic', 'Health Services'],
+creative: ['WellnessWisp', 'HealthHaven', 'VitalityVista', 'WellnessWave', 'HealthHarmony', 'VitalityVortex', 'WellnessWhirl', 'HealthHive', 'VitalityVista', 'WellnessWave'],
+professional: ['Health Solutions', 'Wellness Services', 'Vitality Center', 'Health Management', 'Wellness Consultants', 'Vitality Services', 'Health Care', 'Wellness Institute', 'Vitality Management', 'Health Services'],
+catchy: ['HealthHive', 'WellnessWave', 'VitalityVibe', 'HealthHaven', 'WellnessWorks', 'VitalityVault', 'HealthHub', 'WellnessWay', 'VitalityVortex', 'HealthHaven']
+},
+finance: {
+modern: ['MoneyMint', 'FinanceFlow', 'CashCraft', 'WealthWave', 'FinanceForge', 'MoneyMagnet', 'CashCurrent', 'WealthWorks', 'FinanceFusion', 'MoneyMatrix'],
+classic: ['Financial Services', 'Wealth Management', 'Investment Solutions', 'Financial Advisors', 'Money Management', 'Wealth Builders', 'Financial Planning', 'Investment Services', 'Money Solutions', 'Financial Consultants'],
+creative: ['MoneyMuse', 'FinanceFable', 'WealthWisp', 'MoneyMint', 'FinanceFiesta', 'WealthWave', 'MoneyMagnet', 'FinanceFusion', 'WealthWorks', 'MoneyMatrix'],
+professional: ['Financial Solutions', 'Wealth Management', 'Investment Services', 'Financial Advisors', 'Money Management', 'Wealth Builders', 'Financial Planning', 'Investment Solutions', 'Money Services', 'Financial Consultants'],
+catchy: ['MoneyMint', 'FinanceFlow', 'CashCraft', 'WealthWave', 'FinanceForge', 'MoneyMagnet', 'CashCurrent', 'WealthWorks', 'FinanceFusion', 'MoneyMatrix']
+},
+education: {
+modern: ['EduEdge', 'LearnLift', 'KnowledgeNexus', 'EduEvolve', 'LearnLink', 'KnowledgeKraft', 'EduEmpower', 'LearnLoom', 'KnowledgeKube', 'EduElevate'],
+classic: ['Education Center', 'Learning Institute', 'Knowledge Academy', 'Education Services', 'Learning Solutions', 'Knowledge Systems', 'Education Consultants', 'Learning Center', 'Knowledge Services', 'Education Institute'],
+creative: ['EduEcho', 'LearnLoom', 'KnowledgeKite', 'EduEclipse', 'LearnLift', 'KnowledgeKnot', 'EduEssence', 'LearnLark', 'KnowledgeKaleidoscope', 'EduElixir'],
+professional: ['Education Solutions', 'Learning Services', 'Knowledge Management', 'Education Consultants', 'Learning Systems', 'Knowledge Services', 'Education Center', 'Learning Institute', 'Knowledge Management', 'Education Services'],
+catchy: ['EduEdge', 'LearnLift', 'KnowledgeNexus', 'EduEvolve', 'LearnLink', 'KnowledgeKraft', 'EduEmpower', 'LearnLoom', 'KnowledgeKube', 'EduElevate']
+},
+retail: {
+modern: ['ShopSphere', 'RetailRift', 'StoreSync', 'ShopShift', 'RetailRush', 'StoreScape', 'ShopSurge', 'RetailRise', 'StoreStorm', 'ShopSwirl'],
+classic: ['Retail Store', 'Shop Center', 'Store Solutions', 'Retail Services', 'Shop Management', 'Store Systems', 'Retail Consultants', 'Shop Solutions', 'Store Services', 'Retail Management'],
+creative: ['ShopSculpt', 'RetailRhapsody', 'StoreSaga', 'ShopSpectrum', 'RetailRipple', 'StoreSpiral', 'ShopShimmer', 'RetailRave', 'StoreSerenade', 'ShopSizzle'],
+professional: ['Retail Solutions', 'Shop Services', 'Store Management', 'Retail Consultants', 'Shop Systems', 'Store Solutions', 'Retail Services', 'Shop Management', 'Store Consultants', 'Retail Systems'],
+catchy: ['ShopSphere', 'RetailRift', 'StoreSync', 'ShopShift', 'RetailRush', 'StoreScape', 'ShopSurge', 'RetailRise', 'StoreStorm', 'ShopSwirl']
+},
+consulting: {
+modern: ['ConsultCraft', 'AdvisoryAxis', 'StrategySync', 'ConsultCore', 'AdvisoryAura', 'StrategyShift', 'ConsultCrest', 'AdvisoryApex', 'StrategyScape', 'ConsultSphere'],
+classic: ['Consulting Services', 'Advisory Solutions', 'Strategy Consultants', 'Consulting Group', 'Advisory Services', 'Strategy Solutions', 'Consulting Firm', 'Advisory Group', 'Strategy Services', 'Consulting Solutions'],
+creative: ['ConsultCrest', 'AdvisoryApex', 'StrategyScape', 'ConsultSphere', 'AdvisoryAura', 'StrategyShift', 'ConsultCraft', 'AdvisoryAxis', 'StrategySync', 'ConsultCore'],
+professional: ['Consulting Solutions', 'Advisory Services', 'Strategy Management', 'Consulting Group', 'Advisory Solutions', 'Strategy Consultants', 'Consulting Services', 'Advisory Management', 'Strategy Solutions', 'Consulting Group'],
+catchy: ['ConsultCraft', 'AdvisoryAxis', 'StrategySync', 'ConsultCore', 'AdvisoryAura', 'StrategyShift', 'ConsultCrest', 'AdvisoryApex', 'StrategyScape', 'ConsultSphere']
+},
+creative: {
+modern: ['CreateCraft', 'DesignDynamo', 'ArtisanAura', 'CreateCore', 'DesignDazzle', 'ArtisanApex', 'CreateCrest', 'DesignDive', 'ArtisanAxis', 'CreateAura'],
+classic: ['Creative Studio', 'Design House', 'Artisan Services', 'Creative Solutions', 'Design Consultants', 'Artisan Works', 'Creative Agency', 'Design Studio', 'Artisan Studio', 'Creative Services'],
+creative: ['CreateCrest', 'DesignDazzle', 'ArtisanApex', 'CreateAura', 'DesignDynamo', 'ArtisanAxis', 'CreateCraft', 'DesignDive', 'ArtisanAura', 'CreateCore'],
+professional: ['Creative Solutions', 'Design Services', 'Artisan Management', 'Creative Consultants', 'Design Solutions', 'Artisan Services', 'Creative Agency', 'Design Studio', 'Artisan Management', 'Creative Services'],
+catchy: ['CreateCraft', 'DesignDynamo', 'ArtisanAura', 'CreateCore', 'DesignDazzle', 'ArtisanApex', 'CreateCrest', 'DesignDive', 'ArtisanAxis', 'CreateAura']
+}
+};
+
+// Get name list based on criteria
+let nameList = [];
+
+if (industry === 'any') {
+// Get names from all industries
+Object.values(businessNames).forEach(industryList => {
+if (style === 'any') {
+Object.values(industryList).forEach(styleList => {
+nameList = nameList.concat(styleList);
+});
+} else {
+nameList = nameList.concat(industryList[style] || []);
+}
+});
+} else {
+if (style === 'any') {
+Object.values(businessNames[industry]).forEach(styleList => {
+nameList = nameList.concat(styleList);
+});
+} else {
+nameList = businessNames[industry][style] || [];
+}
+}
+
+// Filter by keyword if provided
+if (keyword) {
+nameList = nameList.filter(name => name.toLowerCase().includes(keyword));
+}
+
+// Shuffle the list
+const shuffled = [...nameList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((name, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = name;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(name);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+function generateBandNames() {
+const genre = document.getElementById('band-genre').value;
+const style = document.getElementById('band-style').value;
+const resultsContainer = document.getElementById('modal-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Band name databases
+const bandNames = {
+rock: {
+serious: ['The Titans', 'Stone Edge', 'Thunder Road', 'Iron Will', 'Steel Phoenix', 'Dark Horse', 'Black Diamond', 'Silver Bullet', 'Golden Eagle', 'Red Dragon'],
+humorous: ['The Rock Lobsters', 'The Rolling Stones Throw', 'Led Zeppelin Cake', 'The Beatles by Dre', 'Pink Floyd Mayweather', 'The Eagles Nest', 'Queen Bee', 'The Who Dunnit', 'AC/DC Adapter', 'Metallica Detector'],
+mysterious: ['The Shadows', 'Midnight Sun', 'Dark Matter', 'Black Hole', 'Eclipse', 'Void', 'Abyss', 'Phantom', 'Specter', 'Wraith'],
+edgy: ['Razor Edge', 'Blood Moon', 'Broken Chains', 'Wild Fire', 'Chaos Theory', 'Rebel Yell', 'Outcast', 'Renegade', 'Viper', 'Scorpion'],
+poetic: ['Fading Echoes', 'Silent Storm', 'Whispering Winds', 'Dancing Shadows', 'Crimson Sky', 'Golden Hour', 'Silver Lining', 'Broken Dreams', 'Fading Light', 'Silent Tears']
+},
+pop: {
+serious: ['The Icons', 'Starlight', 'Dreamers', 'Paradise', 'Horizon', 'Euphoria', 'Bliss', 'Harmony', 'Melody', 'Rhythm'],
+humorous: ['The Pop Tarts', 'The Bubblegum Band', 'The Sugar Rush', 'The Candy Shop', 'The Lollipop Guild', 'The Jelly Beans', 'The Gummy Bears', 'The Cotton Candy', 'The Chocolate Factory', 'The Ice Cream Sandwich'],
+mysterious: ['The Unknown', 'Secret Garden', 'Hidden Valley', 'Mystery Machine', 'Enigma', 'Puzzle', 'Riddle', 'Secret', 'Whisper', 'Shadow'],
+edgy: ['Neon Lights', 'Electric Dreams', 'Plastic Hearts', 'Glass Houses', 'Chrome Hearts', 'Steel Hearts', 'Iron Hearts', 'Golden Hearts', 'Silver Hearts', 'Diamond Hearts'],
+poetic: ['Starlight Serenade', 'Moonlight Melody', 'Sunset Symphony', 'Dawn Chorus', 'Twilight Tango', 'Midnight Mambo', 'Dusk Disco', 'Nocturne', 'Lullaby', 'Sonata']
+},
+metal: {
+serious: ['The Destroyers', 'Death Metal', 'Black Sabbath', 'Iron Maiden', 'Judas Priest', 'Metallica', 'Megadeth', 'Anthrax', 'Slayer', 'Pantera'],
+humorous: ['The Headbangers', 'The Mosh Pit', 'The Metal Militia', 'The Headbangers Ball', 'The Metal Heads', 'The Rockers', 'The Thrashers', 'The Grinders', 'The Shredders', 'The Screamers'],
+mysterious: ['The Abyss', 'The Void', 'The Darkness', 'The Shadows', 'The Black Hole', 'The Phantom', 'The Ghost', 'The Specter', 'The Wraith', 'The Demon'],
+edgy: ['Bloodbath', 'Carnage', 'Mayhem', 'Chaos', 'Destruction', 'Annihilation', 'Devastation', 'Oblivion', 'Apocalypse', 'Armageddon'],
+poetic: ['Fallen Angels', 'Broken Wings', 'Lost Souls', 'Forgotten Dreams', 'Darkened Hearts', 'Crimson Tears', 'Black Roses', 'Silent Screams', 'Empty Graves', 'Dying Embers']
+},
+indie: {
+serious: ['The Wanderers', 'The Dreamers', 'The Seekers', 'The Believers', 'The Thinkers', 'The Creators', 'The Innovators', 'The Pioneers', 'The Explorers', 'The Discoverers'],
+humorous: ['The Hipsters', 'The Trendsetters', 'The Cool Kids', 'The In Crowd', 'The Scene', 'The Vibe', 'The Groove', 'The Beat', 'The Rhythm', 'The Flow'],
+mysterious: ['The Unknown', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unknown'],
+edgy: ['The Rebels', 'The Outcasts', 'The Misfits', 'The Renegades', 'The Mavericks', 'The Nonconformists', 'The Dissenters', 'The Revolutionaries', 'The Radicals', 'The Extremists'],
+poetic: ['Whispering Winds', 'Fading Echoes', 'Silent Screams', 'Broken Dreams', 'Lost Souls', 'Fallen Angels', 'Dying Embers', 'Empty Graves', 'Black Roses', 'Crimson Tears']
+},
+electronic: {
+serious: ['The Synthesizers', 'The Electrodes', 'The Circuit Breakers', 'The Sound Waves', 'The Frequency', 'The Amplitude', 'The Wavelength', 'The Oscillator', 'The Modulator', 'The Generator'],
+humorous: ['The Techno Turtles', 'The Disco Ducks', 'The Electro Elephants', 'The Synth Snakes', 'The Beat Bugs', 'The Rhythm Rats', 'The Melody Mice', 'The Harmony Hamsters', 'The Tempo Tigers', 'The Bass Bears'],
+mysterious: ['The Void', 'The Abyss', 'The Darkness', 'The Shadows', 'The Black Hole', 'The Phantom', 'The Ghost', 'The Specter', 'The Wraith', 'The Demon'],
+edgy: ['Neon Lights', 'Electric Dreams', 'Plastic Hearts', 'Glass Houses', 'Chrome Hearts', 'Steel Hearts', 'Iron Hearts', 'Golden Hearts', 'Silver Hearts', 'Diamond Hearts'],
+poetic: ['Digital Dreams', 'Synthetic Souls', 'Electric Emotions', 'Virtual Visions', 'Cybernetic Consciousness', 'Artificial Intelligence', 'Binary Beauty', 'Pixel Poetry', 'Code Canvas', 'Algorithm Art']
+},
+folk: {
+serious: ['The Wanderers', 'The Travelers', 'The Pilgrims', 'The Voyagers', 'The Explorers', 'The Adventurers', 'The Discoverers', 'The Pioneers', 'The Settlers', 'The Homesteaders'],
+humorous: ['The Folk Heroes', 'The Balladeers', 'The Storytellers', 'The Minstrels', 'The Troubadours', 'The Bards', 'The Poets', 'The Lyricists', 'The Songwriters', 'The Composers'],
+mysterious: ['The Unknown', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unknown'],
+edgy: ['The Rebels', 'The Outcasts', 'The Misfits', 'The Renegades', 'The Mavericks', 'The Nonconformists', 'The Dissenters', 'The Revolutionaries', 'The Radicals', 'The Extremists'],
+poetic: ['Whispering Winds', 'Fading Echoes', 'Silent Screams', 'Broken Dreams', 'Lost Souls', 'Fallen Angels', 'Dying Embers', 'Empty Graves', 'Black Roses', 'Crimson Tears']
+},
+country: {
+serious: ['The Outlaws', 'The Rebels', 'The Renegades', 'The Mavericks', 'The Wanderers', 'The Travelers', 'The Pilgrims', 'The Voyagers', 'The Explorers', 'The Adventurers'],
+humorous: ['The Country Bumpkins', 'The Hillbillies', 'The Rednecks', 'The Good Ol\' Boys', 'The Cowpokes', 'The Wranglers', 'The Ranchers', 'The Farmers', 'The Cowboys', 'The Cowgirls'],
+mysterious: ['The Unknown', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unknown'],
+edgy: ['The Rebels', 'The Outcasts', 'The Misfits', 'The Renegades', 'The Mavericks', 'The Nonconformists', 'The Dissenters', 'The Revolutionaries', 'The Radicals', 'The Extremists'],
+poetic: ['Whispering Winds', 'Fading Echoes', 'Silent Screams', 'Broken Dreams', 'Lost Souls', 'Fallen Angels', 'Dying Embers', 'Empty Graves', 'Black Roses', 'Crimson Tears']
+},
+jazz: {
+serious: ['The Improvisers', 'The Innovators', 'The Pioneers', 'The Legends', 'The Masters', 'The Virtuosos', 'The Maestros', 'The Prodigies', 'The Geniuses', 'The Icons'],
+humorous: ['The Jazz Cats', 'The Swing Kings', 'The Bebop Band', 'The Cool Crew', 'The Hot Club', 'The Blue Note', 'The Jazz Messengers', 'The Modern Jazz Quartet', 'The Dave Brubeck Quartet', 'The Miles Davis Quintet'],
+mysterious: ['The Unknown', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unknown'],
+edgy: ['The Rebels', 'The Outcasts', 'The Misfits', 'The Renegades', 'The Mavericks', 'The Nonconformists', 'The Dissenters', 'The Revolutionaries', 'The Radicals', 'The Extremists'],
+poetic: ['Whispering Winds', 'Fading Echoes', 'Silent Screams', 'Broken Dreams', 'Lost Souls', 'Fallen Angels', 'Dying Embers', 'Empty Graves', 'Black Roses', 'Crimson Tears']
+},
+blues: {
+serious: ['The Blues Brothers', 'The Soul Men', 'The Rhythm Kings', 'The Blues Masters', 'The Blues Legends', 'The Blues Heroes', 'The Blues Icons', 'The Blues Pioneers', 'The Blues Innovators', 'The Blues Virtuosos'],
+humorous: ['The Blues Busters', 'The Blues Breakers', 'The Blues Makers', 'The Blues Shakers', 'The Blues Quakers', 'The Blues Fakers', 'The Blues Takers', 'The Blues Bakers', 'The Blues Lakers', 'The Blues Rakers'],
+mysterious: ['The Unknown', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unknown'],
+edgy: ['The Rebels', 'The Outcasts', 'The Misfits', 'The Renegades', 'The Mavericks', 'The Nonconformists', 'The Dissenters', 'The Revolutionaries', 'The Radicals', 'The Extremists'],
+poetic: ['Whispering Winds', 'Fading Echoes', 'Silent Screams', 'Broken Dreams', 'Lost Souls', 'Fallen Angels', 'Dying Embers', 'Empty Graves', 'Black Roses', 'Crimson Tears']
+},
+punk: {
+serious: ['The Rebels', 'The Outcasts', 'The Misfits', 'The Renegades', 'The Mavericks', 'The Nonconformists', 'The Dissenters', 'The Revolutionaries', 'The Radicals', 'The Extremists'],
+humorous: ['The Punk Rockers', 'The Anarchists', 'The Riot Squad', 'The Chaos Crew', 'The Mayhem Makers', 'The Disorderlies', 'The Ruffians', 'The Hooligans', 'The Vandals', 'The Delinquents'],
+mysterious: ['The Unknown', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unseen', 'The Unheard', 'The Unspoken', 'The Unwritten', 'The Unknown'],
+edgy: ['The Rebels', 'The Outcasts', 'The Misfits', 'The Renegades', 'The Mavericks', 'The Nonconformists', 'The Dissenters', 'The Revolutionaries', 'The Radicals', 'The Extremists'],
+poetic: ['Whispering Winds', 'Fading Echoes', 'Silent Screams', 'Broken Dreams', 'Lost Souls', 'Fallen Angels', 'Dying Embers', 'Empty Graves', 'Black Roses', 'Crimson Tears']
+}
+};
+
+// Get name list based on criteria
+let nameList = [];
+
+if (genre === 'any') {
+// Get names from all genres
+Object.values(bandNames).forEach(genreList => {
+if (style === 'any') {
+Object.values(genreList).forEach(styleList => {
+nameList = nameList.concat(styleList);
+});
+} else {
+nameList = nameList.concat(genreList[style] || []);
+}
+});
+} else {
+if (style === 'any') {
+Object.values(bandNames[genre]).forEach(styleList => {
+nameList = nameList.concat(styleList);
+});
+} else {
+nameList = bandNames[genre][style] || [];
+}
+}
+
+// Shuffle the list
+const shuffled = [...nameList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((name, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = name;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(name);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+function generateRapNames() {
+const style = document.getElementById('rap-style').value;
+const prefix = document.getElementById('rap-prefix').value;
+const adjective = document.getElementById('rap-adjective').value;
+const resultsContainer = document.getElementById('modal-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Rap name databases
+const rapNames = {
+gangsta: {
+tough: ['Ice', 'Scarface', 'Capone', 'Gotti', 'Snoop', 'Dre', 'Cube', 'Eazy', 'Tupac', 'Biggie'],
+cool: ['Snoop', 'Dre', 'Cube', 'Eazy', 'Tupac', 'Biggie', 'Nas', 'Jay', 'Kanye', 'Kendrick'],
+flashy: ['Diddy', 'Birdman', 'Stunna', 'Flex', 'Floss', 'Bling', 'Ice', 'Chain', 'Grill', 'Rims'],
+mysterious: ['Ghost', 'Shadow', 'Phantom', 'Specter', 'Wraith', 'Demon', 'Devil', 'Angel', 'Saint', 'Sinner']
+},
+conscious: {
+tough: ['Common', 'Talib', 'Mos', 'Lupe', 'Andre', 'Q-Tip', 'Pharoahe', 'Black', 'Chuck', 'KRS'],
+cool: ['Common', 'Talib', 'Mos', 'Lupe', 'Andre', 'Q-Tip', 'Pharoahe', 'Black', 'Chuck', 'KRS'],
+flashy: ['Common', 'Talib', 'Mos', 'Lupe', 'Andre', 'Q-Tip', 'Pharoahe', 'Black', 'Chuck', 'KRS'],
+mysterious: ['Common', 'Talib', 'Mos', 'Lupe', 'Andre', 'Q-Tip', 'Pharoahe', 'Black', 'Chuck', 'KRS']
+},
+trap: {
+tough: ['Gucci', 'Future', 'Migos', 'Thug', 'Chainz', 'Wop', 'Savage', 'Boss', 'King', 'God'],
+cool: ['Gucci', 'Future', 'Migos', 'Thug', 'Chainz', 'Wop', 'Savage', 'Boss', 'King', 'God'],
+flashy: ['Gucci', 'Future', 'Migos', 'Thug', 'Chainz', 'Wop', 'Savage', 'Boss', 'King', 'God'],
+mysterious: ['Gucci', 'Future', 'Migos', 'Thug', 'Chainz', 'Wop', 'Savage', 'Boss', 'King', 'God']
+},
+'old-school': {
+tough: ['Rakim', 'KRS', 'Kane', 'Chuck', 'Flava', 'Rakim', 'KRS', 'Kane', 'Chuck', 'Flava'],
+cool: ['Rakim', 'KRS', 'Kane', 'Chuck', 'Flava', 'Rakim', 'KRS', 'Kane', 'Chuck', 'Flava'],
+flashy: ['Rakim', 'KRS', 'Kane', 'Chuck', 'Flava', 'Rakim', 'KRS', 'Kane', 'Chuck', 'Flava'],
+mysterious: ['Rakim', 'KRS', 'Kane', 'Chuck', 'Flava', 'Rakim', 'KRS', 'Kane', 'Chuck', 'Flava']
+},
+mumble: {
+tough: ['Future', 'Thug', 'Uzi', 'Yachty', 'Lil', 'Young', 'Rich', 'Money', 'Cash', 'Bands'],
+cool: ['Future', 'Thug', 'Uzi', 'Yachty', 'Lil', 'Young', 'Rich', 'Money', 'Cash', 'Bands'],
+flashy: ['Future', 'Thug', 'Uzi', 'Yachty', 'Lil', 'Young', 'Rich', 'Money', 'Cash', 'Bands'],
+mysterious: ['Future', 'Thug', 'Uzi', 'Yachty', 'Lil', 'Young', 'Rich', 'Money', 'Cash', 'Bands']
+},
+lyrical: {
+tough: ['Nas', 'Jay', 'Kendrick', 'Cole', 'Drake', 'Kanye', 'Eminem', 'Andre', 'Lupe', 'Common'],
+cool: ['Nas', 'Jay', 'Kendrick', 'Cole', 'Drake', 'Kanye', 'Eminem', 'Andre', 'Lupe', 'Common'],
+flashy: ['Nas', 'Jay', 'Kendrick', 'Cole', 'Drake', 'Kanye', 'Eminem', 'Andre', 'Lupe', 'Common'],
+mysterious: ['Nas', 'Jay', 'Kendrick', 'Cole', 'Drake', 'Kanye', 'Eminem', 'Andre', 'Lupe', 'Common']
+}
+};
+
+// Get name list based on criteria
+let nameList = [];
+
+if (style === 'any') {
+// Get names from all styles
+Object.values(rapNames).forEach(styleList => {
+if (adjective === 'any') {
+Object.values(styleList).forEach(adjList => {
+nameList = nameList.concat(adjList);
+});
+} else {
+nameList = nameList.concat(styleList[adjective] || []);
+}
+});
+} else {
+if (adjective === 'any') {
+Object.values(rapNames[style]).forEach(adjList => {
+nameList = nameList.concat(adjList);
+});
+} else {
+nameList = rapNames[style][adjective] || [];
+}
+}
+
+// Apply prefix if selected
+if (prefix !== 'none') {
+const prefixMap = {
+'lil': 'Lil',
+'young': 'Young',
+'big': 'Big',
+'mc': 'MC',
+'dj': 'DJ'
+};
+
+const prefixText = prefixMap[prefix];
+nameList = nameList.map(name => `${prefixText} ${name}`);
+}
+
+// Shuffle the list
+const shuffled = [...nameList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((name, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = name;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(name);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+function generateNicknames() {
+const name = document.getElementById('nickname-name').value.toLowerCase();
+const type = document.getElementById('nickname-type').value;
+const style = document.getElementById('nickname-style').value;
+const resultsContainer = document.getElementById('modal-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Nickname databases
+const nicknameTemplates = {
+shortened: {
+cute: ['{first}sy', '{first}ie', '{first}y', '{first}kins', '{first}let'],
+cool: ['{first}o', '{first}man', '{first}dude', '{first}ster', '{first}meister'],
+silly: ['{first}aroo', '{first}aloo', '{first}aroo', '{first}ito', '{first}ina'],
+classic: ['{first}ie', '{first}y', '{first}', '{first}kins', '{first}let']
+},
+rhyming: {
+cute: ['{first}y {first}y', '{first}o {first}o', '{first}ie {first}ie', '{first}kins {first}kins', '{first}let {first}let'],
+cool: ['{first}o {first}o', '{first}man {first}man', '{first}dude {first}dude', '{first}ster {first}ster', '{first}meister {first}meister'],
+silly: ['{first}aroo {first}aroo', '{first}aloo {first}aloo', '{first}ito {first}ito', '{first}ina {first}ina', '{first}y {first}y'],
+classic: ['{first}ie {first}ie', '{first}y {first}y', '{first} {first}', '{first}kins {first}kins', '{first}let {first}let']
+},
+descriptive: {
+cute: ['Cute {first}', 'Sweet {first}', 'Lovely {first}', 'Adorable {first}', 'Precious {first}'],
+cool: ['Cool {first}', 'Awesome {first}', 'Rad {first}', 'Epic {first}', 'Sweet {first}'],
+silly: ['Silly {first}', 'Goofy {first}', 'Wacky {first}', 'Crazy {first}', 'Zany {first}'],
+classic: ['Dear {first}', 'Sweet {first}', 'Honey {first}', 'Darling {first}', 'Love {first}']
+},
+affectionate: {
+cute: ['Honey {first}', 'Sweetie {first}', 'Angel {first}', 'Darling {first}', 'Love {first}'],
+cool: ['Bro {first}', 'Dude {first}', 'Man {first}', 'Buddy {first}', 'Pal {first}'],
+silly: ['Silly {first}', 'Goofball {first}', 'Nutty {first}', 'Wacky {first}', 'Crazy {first}'],
+classic: ['Dear {first}', 'Sweetheart {first}', 'Honey {first}', 'Darling {first}', 'Love {first}']
+},
+funny: {
+cute: ['{first} Bear', '{first} Bunny', '{first} Kitten', '{first} Puppy', '{first} Duck'],
+cool: ['{first} Sauce', '{first} Juice', '{first} Vibe', '{first} Wave', '{first} Flow'],
+silly: ['{first} Pants', '{first} Head', '{first} Face', '{first} Butt', '{first} Nose'],
+classic: ['{first} Pie', '{first} Cake', '{first} Muffin', '{first} Cookie', '{first} Brownie']
+}
+};
+
+// Get first letter of name if provided
+let firstLetter = '';
+if (name) {
+firstLetter = name.charAt(0).toUpperCase();
+}
+
+// Get first name if provided
+let firstName = '';
+if (name) {
+firstName = name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+// Generate nicknames based on criteria
+let nicknameList = [];
+
+if (type === 'any') {
+// Get nicknames from all types
+Object.values(nicknameTemplates).forEach(typeList => {
+if (style === 'any') {
+Object.values(typeList).forEach(styleList => {
+nicknameList = nicknameList.concat(styleList);
+});
+} else {
+nicknameList = nicknameList.concat(typeList[style] || []);
+}
+});
+} else {
+if (style === 'any') {
+Object.values(nicknameTemplates[type]).forEach(styleList => {
+nicknameList = nicknameList.concat(styleList);
+});
+} else {
+nicknameList = nicknameTemplates[type][style] || [];
+}
+}
+
+// Replace placeholders with actual name parts
+nicknameList = nicknameList.map(template => {
+return template.replace(/{first}/g, firstName).replace(/{letter}/g, firstLetter);
+});
+
+// If no name was provided, generate some generic nicknames
+if (!name) {
+nicknameList = [
+'Buddy', 'Pal', 'Friend', 'Champ', 'Chief', 'Boss', 'Captain', 'Hero', 'Legend', 'Star',
+'Sweetie', 'Honey', 'Angel', 'Darling', 'Love', 'Dear', 'Sweetheart', 'Precious', 'Treasure', 'Gem',
+'Silly', 'Goofy', 'Wacky', 'Crazy', 'Zany', 'Nutty', 'Loopy', 'Bonkers', 'Bananas', 'Nuts'
+];
+}
+
+// Shuffle the list
+const shuffled = [...nicknameList].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((nickname, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = nickname;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(nickname);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No nicknames found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+function generatePenNames() {
+const gender = document.getElementById('pen-gender').value;
+const origin = document.getElementById('pen-origin').value;
+const style = document.getElementById('pen-style').value;
+const resultsContainer = document.getElementById('modal-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Get first names based on gender
+let firstNames = [];
+if (gender === 'any') {
+// Get names from all genders
+Object.values(names).forEach(genderList => {
+if (origin === 'any') {
+Object.values(genderList).forEach(originList => {
+firstNames = firstNames.concat(originList);
+});
+} else {
+firstNames = firstNames.concat(genderList[origin] || []);
+}
+});
+} else if (gender === 'gender-neutral') {
+// Use unisex names
+if (origin === 'any') {
+Object.values(names.unisex).forEach(originList => {
+firstNames = firstNames.concat(originList);
+});
+} else {
+firstNames = names.unisex[origin] || [];
+}
+} else {
+if (origin === 'any') {
+Object.values(names[gender]).forEach(originList => {
+firstNames = firstNames.concat(originList);
+});
+} else {
+firstNames = names[gender][origin] || [];
+}
+}
+
+// Get surnames based on origin
+let surnameList = [];
+if (origin === 'any') {
+// Get surnames from all origins
+Object.values(surnames).forEach(originList => {
+surnameList = surnameList.concat(originList);
+});
+} else {
+surnameList = surnames[origin] || [];
+}
+
+// Generate pen names
+let penNames = [];
+
+// Shuffle first names and surnames
+const shuffledFirstNames = [...firstNames].sort(() => 0.5 - Math.random());
+const shuffledSurnames = [...surnameList].sort(() => 0.5 - Math.random());
+
+// Combine first names with surnames
+for (let i = 0; i < Math.min(shuffledFirstNames.length, shuffledSurnames.length); i++) {
+penNames.push(`${shuffledFirstNames[i]} ${shuffledSurnames[i]}`);
+}
+
+// Apply style modifications
+if (style !== 'any') {
+penNames = penNames.map(penName => {
+const parts = penName.split(' ');
+const firstName = parts[0];
+const lastName = parts[1];
+
+switch(style) {
+case 'classic':
+return `${firstName} ${lastName}`;
+case 'modern':
+return `${firstName} ${lastName}`;
+case 'mysterious':
+return `${firstName} ${lastName}`;
+case 'academic':
+return `Dr. ${firstName} ${lastName}`;
+default:
+return penName;
+}
+});
+}
+
+// Shuffle the list
+const shuffled = [...penNames].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((penName, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = penName;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(penName);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No pen names found for the selected criteria.</p>';
+}
+}, 500);
+}
+
+function generatePrivacyNames() {
+const gender = document.getElementById('privacy-gender').value;
+const origin = document.getElementById('privacy-origin').value;
+const age = document.getElementById('privacy-age').value;
+const resultsContainer = document.getElementById('modal-results');
+
+// Show loading state
+resultsContainer.innerHTML = '<div class="loading"></div>';
+
+// Simulate API call delay
+setTimeout(() => {
+// Clear previous results
+resultsContainer.innerHTML = '';
+
+// Get first names based on gender
+let firstNames = [];
+if (gender === 'any') {
+// Get names from all genders
+Object.values(names).forEach(genderList => {
+if (origin === 'any') {
+Object.values(genderList).forEach(originList => {
+firstNames = firstNames.concat(originList);
+});
+} else {
+firstNames = firstNames.concat(genderList[origin] || []);
+}
+});
+} else {
+if (origin === 'any') {
+Object.values(names[gender]).forEach(originList => {
+firstNames = firstNames.concat(originList);
+});
+} else {
+firstNames = names[gender][origin] || [];
+}
+}
+
+// Get surnames based on origin
+let surnameList = [];
+if (origin === 'any') {
+// Get surnames from all origins
+Object.values(surnames).forEach(originList => {
+surnameList = surnameList.concat(originList);
+});
+} else {
+surnameList = surnames[origin] || [];
+}
+
+// Filter by age group
+if (age !== 'any') {
+// This is a simplified approach - in a real app, you'd have age-specific data
+if (age === 'young') {
+// Keep more modern-sounding names
+firstNames = firstNames.filter(name =>
+!['Robert', 'Richard', 'Donald', 'Barbara', 'Betty', 'Dorothy'].includes(name)
+);
+} else if (age === 'senior') {
+// Keep more traditional-sounding names
+firstNames = firstNames.filter(name =>
+['Robert', 'Richard', 'Donald', 'Barbara', 'Betty', 'Dorothy', 'James', 'John', 'Mary', 'Patricia'].includes(name)
+);
+}
+}
+
+// Generate privacy names
+let privacyNames = [];
+
+// Shuffle first names and surnames
+const shuffledFirstNames = [...firstNames].sort(() => 0.5 - Math.random());
+const shuffledSurnames = [...surnameList].sort(() => 0.5 - Math.random());
+
+// Combine first names with surnames
+for (let i = 0; i < Math.min(shuffledFirstNames.length, shuffledSurnames.length); i++) {
+privacyNames.push(`${shuffledFirstNames[i]} ${shuffledSurnames[i]}`);
+}
+
+// Shuffle the list
+const shuffled = [...privacyNames].sort(() => 0.5 - Math.random());
+
+// Take up to 10 results
+const results = shuffled.slice(0, 10);
+
+// Display results with animation
+results.forEach((privacyName, index) => {
+setTimeout(() => {
+const tag = document.createElement('div');
+tag.className = 'result-tag';
+tag.textContent = privacyName;
+tag.style.opacity = '0';
+tag.style.transform = 'translateY(20px)';
+tag.onclick = function() {
+copyToClipboard(privacyName);
+};
+resultsContainer.appendChild(tag);
+
+// Animate in
+setTimeout(() => {
+tag.style.transition = 'all 0.3s ease';
+tag.style.opacity = '1';
+tag.style.transform = 'translateY(0)';
+}, 50);
+}, index * 100);
+});
+
+if (results.length === 0) {
+resultsContainer.innerHTML = '<p>No privacy names found for the selected criteria.</p>';
+}
+}, 500);
+}
+</script>
+</body>
+</html>
